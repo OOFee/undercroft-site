@@ -131,19 +131,9 @@ p { margin: 0 0 1em; max-width: 38em; }
 .nav__in { width: var(--wrap); margin-inline: auto; display: flex; align-items: center; gap: 28px; height: 76px; }
 .nav.is-solid { background: rgba(16, 10, 6, 0.78); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--hair-2); }
 .nav.is-hidden { transform: translateY(-100%); }
-.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-.mark__seal {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 700 17px/1 var(--seal);
-  color: #3a1306;
-  background: radial-gradient(circle at 35% 30%, #e88a5e, #b23f22 55%, #7a2412 100%);
-  box-shadow: 0 0 0 2px rgba(122, 36, 18, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.3), inset 0 2px 3px rgba(255, 210, 170, 0.35);
-}
-.mark__word { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: 'wdth' 80; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.mark__logo { width: 30px; height: 30px; flex: none; display: block; }
+.mark__word { font-size: 23px; font-weight: 800; letter-spacing: -0.035em; }
 .nav__links { display: flex; gap: 6px; }
 .nav__links a {
   text-decoration: none;
