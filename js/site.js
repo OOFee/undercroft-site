@@ -416,6 +416,33 @@
     <feColorMatrix in="v3" type="matrix" values="1 0 0 0 0  0 1 0 0 .35  0 0 1 0 .5  0 0 0 1 0" result="core"/>
     <feMerge><feMergeNode in="vb2"/><feMergeNode in="vb2"/><feMergeNode in="vb"/><feMergeNode in="core"/></feMerge></filter>`;
 
+  // The pressed face: everything inside the chipped rim, shaded as sunk (dark under the top inner edge, lit along
+  // the bottom inner edge), with ember light leaking along the inside of the rim.
+  const sink = (id, seed, s, lit) => `<filter id="${id}" x="-12%" y="-45%" width="124%" height="200%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="${seed}" result="w"/>
+    <feDisplacementMap in="SourceAlpha" in2="w" scale="${5 * s}" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+    <feTurbulence type="turbulence" baseFrequency=".25" numOctaves="2" seed="${seed + 3}" result="cw"/>
+    <feDisplacementMap in="s1" in2="cw" scale="${1.4 * s}" xChannelSelector="R" yChannelSelector="B" result="shape"/>
+    <feMorphology in="shape" operator="erode" radius="${(5 * s).toFixed(1)}" result="inner"/>
+    <feOffset in="inner" dy="${(4.5 * s).toFixed(1)}" result="dn"/>
+    <feComposite in="inner" in2="dn" operator="out" result="top"/>
+    <feGaussianBlur in="top" stdDeviation="${(1.6 * s).toFixed(1)}" result="topB"/>
+    <feComposite in="topB" in2="inner" operator="in" result="topC"/>
+    <feColorMatrix in="topC" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .95 0" result="shade"/>
+    <feOffset in="inner" dy="${(-2 * s).toFixed(1)}" result="upo"/>
+    <feComposite in="inner" in2="upo" operator="out" result="bot"/>
+    <feGaussianBlur in="bot" stdDeviation=".8" result="botB"/>
+    <feComposite in="botB" in2="inner" operator="in" result="botC"/>
+    <feColorMatrix in="botC" type="matrix" values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .78  0 0 0 .3 0" result="lip"/>
+    <feColorMatrix in="inner" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .24 0" result="dim"/>
+    <feMorphology in="inner" operator="dilate" radius="${(1.2 * s).toFixed(1)}" result="ring0"/>
+    <feMorphology in="inner" operator="erode" radius="${(1.2 * s).toFixed(1)}" result="ring1"/>
+    <feComposite in="ring0" in2="ring1" operator="out" result="ring"/>
+    <feGaussianBlur in="ring" stdDeviation="${(1.2 * s).toFixed(1)}" result="ringB0"/>
+    <feComposite in="ringB0" in2="inner" operator="in" result="ringB"/>
+    <feColorMatrix in="ringB" type="matrix" values="0 0 0 0 1  0 0 0 0 .55  0 0 0 0 .18  0 0 0 ${lit ? .3 : .1} 0" result="glow"/>
+    <feMerge><feMergeNode in="dim"/><feMergeNode in="shade"/><feMergeNode in="lip"/><feMergeNode in="glow"/></feMerge></filter>`;
+
   const live = [];
   els.forEach((el, i) => {
     try {
@@ -431,6 +458,20 @@
           <rect width="100%" height="100%" rx="${rx}" fill="url(#${id}g)" filter="url(#${id}v)"/></svg>`;
         if (!small && !reduced) html += '<i class="st-mote" aria-hidden="true"></i>'.repeat(5);
         live.push(el);
+      }
+      if (btn) {
+        // On hover the face inside the stone's own rim presses in; the lettering sinks with it, so it is wrapped (still real text).
+        const t = document.createElement('span');
+        t.className = 'st-t';
+        t.append(...el.childNodes);
+        el.append(t);
+        // The face inside the natural rim sinks: same silhouette as the stone (same seeds), eroded by the rim's width.
+        html += `<svg class="st-l st-sink" aria-hidden="true" focusable="false"><defs>${sink(id + 's', seed, s, lit)}</defs><rect width="100%" height="100%" rx="${rx}" fill="#fff" filter="url(#${id}s)"/></svg>`;
+        // Touch: the face shows pressed and lit while tapped, then springs back.
+        let up = 0;
+        el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { clearTimeout(up); el.classList.add('is-pressed'); } });
+        const release = () => { clearTimeout(up); up = setTimeout(() => el.classList.remove('is-pressed'), 280); };
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => el.addEventListener(n, release));
       }
       el.insertAdjacentHTML('afterbegin', html);
       el.classList.add('is-stone');
