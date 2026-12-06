@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The game | Undercroft</title>
+<meta name="description" content="How Undercroft plays: the village, the dungeon under the well, fighting, heroes, the body, bloodlines, friends, and the rebuild.">
+<meta name="theme-color" content="#100a06">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Cinzel:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="game">
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="mark" href="index.html" aria-label="Undercroft home"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="game.html" aria-current="page">The game</a>
+      <a href="roadmap.html">Road map</a>
+    </nav>
+    <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a>
+    <button class="nav__menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <header class="pagehead">
+    <img src="img/village-day.jpg" alt="">
+    <div class="wrap">
+      <span class="place rise d1">A field guide</span>
+      <h1 class="display rise d2" style="font-size:clamp(56px,9vw,150px)">How it plays</h1>
+      <p class="lede rise d3">An angled top-down dungeon crawler for one to four players, where the thing you are really building is a family. Here is everything in the demo today, and the rebuild that comes next.</p>
+    </div>
+  </header>
+
+  <div class="wrap guide">
+    <nav class="toc" aria-label="On this page">
+      <a href="#loop"><small>1</small>The loop</a>
+      <a href="#village"><small>2</small>The village</a>
+      <a href="#below"><small>3</small>Under the well</a>
+      <a href="#fight"><small>4</small>Fighting and gear</a>
+      <a href="#hero"><small>5</small>Your hero</a>
+      <a href="#body"><small>6</small>The body</a>
+      <a href="#blood"><small>7</small>Bloodlines</a>
+      <a href="#friends"><small>8</small>Friends</a>
+      <a href="#rebuild"><small>9</small>Then and now</a>
+    </nav>
+
+    <div>
+      <!-- 1 The loop -->
+      <section class="chapter" id="loop">
+        <div class="chapter__head">
+          <div><span class="place">Chapter one</span><h2 class="h-l">The loop</h2></div>
+          <p class="muted">Five steps, over and over, and the last one is what makes it Undercroft.</p>
+        </div>
+        <div class="loop">
+          <div class="loop__step"><img src="img/heroes/human.webp" alt=""><b>Explore</b><span>Down the well, floor after floor</span></div>
+          <div class="loop__step"><img src="img/monsters/slime.webp" alt=""><b>Collect</b><span>Loot, herbs, gel and bones</span></div>
+          <div class="loop__step"><img src="img/heroes/dwarf.webp" alt=""><b>Repair</b><span>Scrap spares to mend what you love</span></div>
+          <div class="loop__step"><img src="img/heroes/gnome.webp" alt=""><b>Sell</b><span>Coin in town for better kit</span></div>
+          <div class="loop__step loop__step--kin"><img src="img/heroes/elf.webp" alt=""><b>Grow your line</b><span>Court, marry, and hand it all down</span></div>
+        </div>
+      </section>
+
+      <!-- 2 The village -->
+      <section class="chapter" id="village">
+        <div class="chapter__head">
+          <div><span class="place">Chapter two</span><h2 class="h-l">The village</h2></div>
+          <p class="muted">A harbour town with a well in the square. Everything you do below, you come back here to make sense of.</p>
+        </div>
+        <div class="wide show"><img src="img/village-golden.jpg" alt="The whole village from above at golden hour, the harbour and pier at the bottom" loading="lazy"></div>
+        <div class="grid2">
+          <div class="card">
+            <h3 class="h-s">The people who keep the shops</h3>
+            <ul class="list" style="margin-top:14px">
+              <li><b>Bessa Marlow</b>The inn: rest, heal, and settle aches</li>
+              <li><b>Ragna</b>The forge: weapons, rugs, and mending</li>
+              <li><b>Tibbet Quill</b>The store: potions, herbs and repair parts; buys what monsters leave</li>
+              <li><b>Brother Caelan</b>The chapel: blessings and send-offs</li>
+              <li><b>Gorm Featherly</b>The barber: hair grows as you go deeper</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="h-s">A town that lives without you</h3>
+            <p>A day is twenty real minutes: dawn, a golden sunset, lamps and lit windows at night. Villagers keep their own rounds, chat to each other, and remember how you treated them.</p>
+            <p>Talking opens a real conversation: their work, their family, the dungeon, you. Kind answers raise their hearts for your hero. Gifts help too.</p>
+            <p>New people arrive as your family goes deeper, and they stay.</p>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:22px">
+          <div class="panelshot"><img src="img/ui-town.jpg" alt="The Town tab: who keeps the shops this generation" loading="lazy"></div>
+          <div class="card" style="align-self:center">
+            <h3 class="h-s">Twelve years at a time</h3>
+            <p>Each new generation of your family moves the village on twelve years. Villagers grey, children grow up, couples have babies. Nobody dies the first time; after that, at most two each step, oldest first. Shops pass to family, an apprentice or a newcomer.</p>
+            <p>The Town tab keeps the record of who keeps each shop, and who is buried by the chapel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Under the well -->
+      <section class="chapter" id="below">
+        <div class="chapter__head">
+          <div><span class="place">Chapter three</span><h2 class="h-l">Under the well</h2></div>
+          <p class="muted">A dungeon with no known bottom, built fresh for every family, and kept once you have been there.</p>
+        </div>
+        <div class="grid2">
+          <div class="card card--pic show"><img src="img/tall-sm.jpg" alt="A tall room with balconies above" loading="lazy"><div><h3 class="h-s">Rooms that go up</h3><p>Twelve to eighteen rooms a floor, small, medium and large. Tall rooms rise up to five levels with balconies, bridges and platforms. Some monsters hide up high.</p></div></div>
+          <div class="card card--pic show"><img src="img/ice-sm.jpg" alt="An ice cave room lit blue" loading="lazy"><div><h3 class="h-s">Hot and cold</h3><p>Cold rooms from floor two, frost on the stones and cold blue torches. Lava cracks and forge ruins from floor three. Whole ice cave floors from floor four.</p></div></div>
+        </div>
+        <ul class="list" style="margin-top:22px">
+          <li><b>Monsters</b>Fifteen percent more on every floor, up to six a room. Floor one is mostly slime; each floor down moves the mix toward skeletons and bats.</li>
+          <li><b>Mutated</b>One in ten on floor one, two more in every hundred each floor, up to three in ten. Twice the health, half again the damage.</li>
+          <li><b>Gold</b>Monsters drop more each floor; chests hold more again. Weapon finds shift from worn toward fine as you go.</li>
+          <li><b>Getting home</b>A bucket up the well from floor one, stairs up from every floor, and a waystone you can wake with a touch.</li>
+          <li><b>Kept floors</b>Up to twenty-four floors stay exactly as you left them. Go back for the chest you could not carry.</li>
+        </ul>
+      </section>
+
+      <!-- 4 Fighting and gear -->
+      <section class="chapter" id="fight">
+        <div class="chapter__head">
+          <div><span class="place">Chapter four</span><h2 class="h-l">Fighting and gear</h2></div>
+          <p class="muted">Close up, at range, or with runes. Everything you carry wears down.</p>
+        </div>
+        <div class="wide show"><video src="video/fightclip.webm" poster="video/fightclip.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A hero fighting skeletons and slimes in a torchlit room"></video></div>
+        <div class="grid3">
+          <div class="card"><h3 class="h-s">Nineteen weapon styles</h3><p>Swords from arming sword to greatsword, bows from shortbow to the elven leaf bow, crossbows down to a gnome's gadget, staffs with crystals, skulls and orbs, and the rune wand.</p></div>
+          <div class="card"><h3 class="h-s">Wear, scrap, mend</h3><p>Weapons and armour wear with use. Scrap the spares for parts and mend at the smith, a point of wear for half a gold.</p></div>
+          <div class="card"><h3 class="h-s">The rug and the bag</h3><p>Kneel and unroll your rug to sort your bag. Shapes matter: a long bow takes more room than a dagger, and an old sack has holes in it.</p></div>
+        </div>
+        <div class="chips" style="margin-top:22px"><span>Roll</span><span>Block</span><span>Runes</span><span>Potions</span><span>Leather, iron, chain and plate</span><span>Horned helms from floor three</span></div>
+      </section>
+
+      <!-- 5 Your hero -->
+      <section class="chapter" id="hero">
+        <div class="chapter__head">
+          <div><span class="place">Chapter five</span><h2 class="h-l">Your hero</h2></div>
+          <p class="muted">No two are the same, and no hero starts from nothing: they start from their parents.</p>
+        </div>
+        <div class="grid2">
+          <div class="panelshot"><img src="img/ui-skills.jpg" alt="The Skills tab: skills with levels and a Blade skill tree" loading="lazy"></div>
+          <div style="display:grid;gap:22px;align-content:start">
+            <div class="card"><h3 class="h-s">Eight races</h3><p>Elf, Dwarf, Orc, Human, Gnome, Halfling, Tree Folk and Revenant, each with its own walk and its own lifespan, from an orc's fifty-six years to a tree's two hundred and forty-five. Revenants never grow old.</p></div>
+            <div class="card"><h3 class="h-s">A calling</h3><p>Warden, Ranger, Hedge Mage, Tinker, Grave Robber, Brawler, Pilgrim or Duellist, or build your own.</p></div>
+            <div class="card"><h3 class="h-s">Skills that rise by use</h3><p>Thirteen skills, from Blade and Archery to Cooking and Mercantile. Swing a sword and you get better at swords. Each level gives Essence to spend in thirteen skill trees.</p></div>
+            <div class="card"><h3 class="h-s">Traits, good and bad</h3><p>Pair a gift with a flaw. Bat ears show monsters through walls as rings. Weak eyes blur the edges of the screen. Traits run in the blood.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 The body -->
+      <section class="chapter" id="body">
+        <div class="chapter__head">
+          <div><span class="place">Chapter six</span><h2 class="h-l">The body</h2></div>
+          <p class="muted">Illness is common, on purpose. Your trade wears on you, and you can see it.</p>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3 class="h-s">Catching things</h3><p>Slime rash, bone ache, bat fever, a chill, heat sickness, grave cough and wound fever. Each has stages you see, hear and feel, and a cough can pass to a friend.</p><div class="chips" style="margin-top:14px"><span>Slime rash</span><span>Bone ache</span><span>Bat fever</span><span>Chill</span><span>Heat sickness</span><span>Grave cough</span><span>Wound fever</span></div></div>
+          <div class="card"><h3 class="h-s">Brewing</h3><p>Every hero carries a mortar and pestle. Kneel on your rug and grind gel and herbs into remedies: weak, plain or strong, by the colour of the gel. Herbs and mushrooms grow below and in the village.</p></div>
+          <div class="card"><h3 class="h-s">The worn body</h3><p>Practice strains the parts you use. Over time a strain can settle into a quirk for life: a forge cough, a squint, shaky hands, bad knees, a stiff back. Rest at the inn and the right remedy keep them down.</p></div>
+          <div class="card"><h3 class="h-s">Born prone</h3><p>Children can be born prone to what wore their parents out, or hardy against it. It fades a step each generation.</p></div>
+        </div>
+      </section>
+
+      <!-- 7 Bloodlines -->
+      <section class="chapter" id="blood">
+        <div class="chapter__head">
+          <div><span class="place">Chapter seven</span><h2 class="h-l">Bloodlines</h2></div>
+          <p class="muted">The real save file is a family tree.</p>
+        </div>
+        <div class="grid2">
+          <div class="panelshot"><img src="img/ui-tree.jpg" alt="The family line across three generations, with siblings played by friends" loading="lazy"></div>
+          <div style="display:grid;gap:22px;align-content:start">
+            <div class="card"><h3 class="h-s">Three lives</h3><p>A party wipe costs every hero a life and an injury matched to the cause. The third lost life is death for good.</p></div>
+            <div class="card"><h3 class="h-s">The send-off</h3><p>A new stone by the chapel, and a few words from the people who knew them, taken from the deeds journal: what they killed, how deep they went, who they were kind to.</p></div>
+            <div class="card"><h3 class="h-s">The other parent</h3><p>Win a villager's heart and they will walk with you at dusk. Die without a partner and three suitors step forward: one shares your line's strongest trait, one carries its opposite, one is a wild card.</p></div>
+            <div class="card"><h3 class="h-s">Keep two</h3><p>The child picks two skills to keep whole. Every other skill starts from the better parent and drops back, less if it was well trained.</p></div>
+            <div class="card"><h3 class="h-s">Blood remembers</h3><p>Traits carry a strength. When both parents carry one it grows; when the partner carries the opposite it cancels out. Push a trait far enough and it becomes a gift with a cost.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Friends -->
+      <section class="chapter" id="friends">
+        <div class="chapter__head">
+          <div><span class="place">Chapter eight</span><h2 class="h-l">Friends</h2></div>
+          <p class="muted">Up to four together, straight from the browser.</p>
+        </div>
+        <div class="wide show"><img src="img/lineup.jpg" alt="Eight heroes of every race in the village square" loading="lazy"></div>
+        <div class="grid3">
+          <div class="card"><h3 class="h-s">A code, and you are in</h3><p>The host shares a five letter code or a link. No server to set up.</p></div>
+          <div class="card"><h3 class="h-s">Join as family</h3><p>Friends can join as an adopted brother or sister of your hero, with their own race and look, and keep that hero afterwards in their own game.</p></div>
+          <div class="card"><h3 class="h-s">Your own paths</h3><p>One world clock, but nobody is dragged along: each player can be on a different floor.</p></div>
+        </div>
+      </section>
+
+      <!-- 9 Then and now -->
+      <section class="chapter" id="rebuild">
+        <div class="chapter__head">
+          <div><span class="place">Chapter nine</span><h2 class="h-l">Then and now</h2></div>
+          <p class="muted">The demo proved the game. The rebuild makes everything in it buildable.</p>
+        </div>
+        <div class="grid2">
+          <div class="card card--pic"><img src="img/fight-sm.jpg" alt="The playable demo: a torchlit room on the tile grid" loading="lazy"><div><h3 class="h-s">The demo you can play</h3><p>Forty updates in its first week. Generated floors on a tile grid, a hand-built village, a room editor with wiring, keys and levers. Everything on this page is in it.</p></div></div>
+          <div class="card card--pic"><img src="img/blocks-sm.jpg" alt="The block builder: a room of stone walls, tables, shelves and lights" loading="lazy"><div><h3 class="h-s">The rebuild</h3><p>A new world made of blocks: floors, walls, stairs, ladders, roofs, doors and lights, in sizes down to an eighth and turned to any angle. Press Play and the old hero, camera and torchlight walk you through it.</p></div></div>
+        </div>
+        <div class="wide show" style="margin-top:22px"><img src="img/blocks-dark.jpg" alt="The block builder with the lights off, lit only by its own torches and candles" loading="lazy"></div>
+        <ul class="list">
+          <li><b>Built so far</b>Floors, walls, stairs, ladders, roofs that join themselves, five kinds of door, nine lights in eight colours, walk test with the real hero</li>
+          <li><b>Next in the builder</b>Windows and railings, props, water and lava, moving blocks, wiring</li>
+          <li><b>Then</b>The game moves in, one system at a time: zones, items, monsters, the village</li>
+        </ul>
+        <p style="margin-top:30px"><a class="textlink" href="roadmap.html">See the road map</a></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="well" style="padding-top:60px">
+    <div class="well__ring" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="h-xl">See for yourself.</h2>
+      <p class="lede">The demo runs in your browser. Bring a friend.</p>
+      <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the demo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="mark" href="index.html"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav aria-label="Footer"><a href="game.html">The game</a><a href="roadmap.html">Road map</a><a href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a></nav>
+    <span>Every picture on this site was taken in the game.</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

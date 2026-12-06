@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road map | Undercroft</title>
+<meta name="description" content="What is built, what is being dug now, and what comes next for Undercroft.">
+<meta name="theme-color" content="#100a06">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Cinzel:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .shipped:not(.is-all) > div:nth-child(n + 13) { display: none; }
+  .road-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; align-items: end; }
+  @media (max-width: 900px) { .road-intro { grid-template-columns: 1fr; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--muted); font-size: 15px; }
+  .legend span { display: inline-flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body data-page="roadmap">
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="mark" href="index.html" aria-label="Undercroft home"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="game.html">The game</a>
+      <a href="roadmap.html" aria-current="page">Road map</a>
+    </nav>
+    <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a>
+    <button class="nav__menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<div class="gauge" id="gauge" aria-hidden="true">
+  <div class="gauge__rail"></div><div class="gauge__fill"></div><div class="gauge__dot"></div>
+  <div class="gauge__label"><span>The surface</span><small>Built</small></div>
+</div>
+
+<main>
+  <header class="pagehead" data-depth="The surface" data-sub="Built">
+    <img src="img/village-night.jpg" alt="">
+    <div class="wrap road-intro">
+      <div>
+        <span class="place rise d1">Road map</span>
+        <h1 class="display rise d2" style="font-size:clamp(56px,9vw,150px)">How far down we've dug</h1>
+      </div>
+      <div class="rise d3">
+        <p class="lede">The top of the shaft is what you can play now. The deeper you scroll, the further off it is. Nothing below the surface has a date yet.</p>
+        <div class="legend" style="margin-top:20px"><span><span class="tag tag--designed">Designed</span>worked out on paper</span><span><span class="tag tag--idea">Idea</span>wanted, not designed</span><span><span class="tag tag--deciding">Still deciding</span>an open question</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="shaft">
+      <section class="stage" id="built" style="--c:var(--kin)" data-depth="The surface" data-sub="Built">
+        <span class="stage__mark" aria-hidden="true"></span>
+        <span class="stage__depth">Built, at the surface</span>
+        <h2 class="h-l">Forty updates in the first week</h2>
+        <p class="stage__theme">From the first step down the well on 27 November to waystones and the lookout on 1 December. Every one of these is in the demo.</p>
+        <div class="shipped" id="shipped"></div>
+        <p style="margin-top:20px"><button class="btn btn--ghost" id="shippedMore" type="button" style="height:44px;font-size:15px">Show all 40</button></p>
+      </section>
+
+      <section class="stage" id="rebuild" style="--c:var(--stone)" data-depth="The workshop" data-sub="Digging now">
+        <span class="stage__mark" aria-hidden="true"></span>
+        <span class="stage__depth">Digging now</span>
+        <h2 class="h-l">The rebuild, block by block</h2>
+        <p class="stage__theme">The world is being rebuilt from basic blocks in a builder, so everything you see can be built, by us and later by you. Then the game moves back in, one system at a time.</p>
+        <div class="wide show" style="margin-bottom:22px"><img src="img/blocks.jpg" alt="The block builder: a stone room with tables, shelves, a cauldron and lights" loading="lazy"></div>
+        <div class="rebuild" id="rebuildTrack"></div>
+      </section>
+
+      <div class="filters" id="filters" role="group" aria-label="Show one area"></div>
+      <div id="stages"></div>
+
+      <section class="stage bottom" style="--c:rgba(217,173,104,.35)" data-depth="No known bottom" data-sub="Your ideas">
+        <span class="stage__mark" aria-hidden="true"></span>
+        <h2 class="h-l">No known bottom.</h2>
+        <p class="stage__theme">Got an idea for what should be down here? Open What's new in the game and send it in Suggestions. Other players can give it a thumbs up, and we read every one.</p>
+        <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the demo</a>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot" style="margin-top:80px">
+  <div class="wrap foot__in">
+    <a class="mark" href="index.html"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav aria-label="Footer"><a href="game.html">The game</a><a href="roadmap.html">Road map</a><a href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a></nav>
+    <span>Every picture on this site was taken in the game.</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/roadmap.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

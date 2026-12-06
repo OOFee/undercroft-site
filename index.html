@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undercroft</title>
+<meta name="description" content="A co-op dungeon crawler about a family. Go down the well, bring something back, and when you don't, your child picks up the sword.">
+<meta name="theme-color" content="#100a06">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Cinzel:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="mark" href="index.html" aria-label="Undercroft home"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="game.html">The game</a>
+      <a href="roadmap.html">Road map</a>
+    </nav>
+    <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a>
+    <button class="nav__menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<div class="gauge" id="gauge" aria-hidden="true">
+  <div class="gauge__rail"></div><div class="gauge__fill"></div><div class="gauge__dot"></div>
+  <div class="gauge__label"><span>The village</span><small>Above ground</small></div>
+</div>
+
+<main>
+  <!-- Hero: the village from dusk to night, recorded in the game -->
+  <section class="hero" data-depth="The village" data-sub="Above ground">
+    <div class="hero__media">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="video/dusk.jpg">
+        <source src="video/dusk.webm" type="video/webm">
+      </video>
+    </div>
+    <div class="hero__in">
+      <div class="hero__title rise d1"><h1 class="display">Undercroft</h1></div>
+      <p class="hero__tag rise d2">A family goes down. <span>Not all of it comes back.</span></p>
+      <div class="hero__cta rise d3">
+        <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the demo</a>
+        <a class="btn btn--ghost" href="game.html">How it plays</a>
+      </div>
+      <div class="hero__facts rise d4">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6 0 4.2 1.8 4.7 4.6"/></svg>Co-op for up to four</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Plays in your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 9l7-6 7 6"/></svg>Everything made in code, no asset packs</span>
+      </div>
+    </div>
+    <div class="hero__clock" aria-hidden="true">In the village<b id="heroClock">17:24</b></div>
+  </section>
+
+  <!-- The premise -->
+  <section class="sec" data-depth="The village" data-sub="Above ground">
+    <div class="wrap premise">
+      <div class="premise__words">
+        <span class="place">A harbour village with a well in the square</span>
+        <h2 class="h-xl">Under the well there is a dungeon. Nobody has found the bottom.</h2>
+        <p class="lede">You play a hero who climbs down to fight, loot and bring things home to sell and mend. Your hero will not last forever. <strong>When they fall for good, their child takes up the sword</strong>, keeps two of their best skills, and sometimes their limp.</p>
+        <p class="lede">Every hero is somebody's son or daughter. The family tree is the save file.</p>
+      </div>
+      <div class="family-ledge show" aria-label="Eight heroes, one of each race">
+        <img src="img/heroes/tree.webp" alt="Tree Folk hero" style="--x:-2%;--h:78%">
+        <img src="img/heroes/orc.webp" alt="Orc hero" style="--x:13%;--h:70%">
+        <img src="img/heroes/elf.webp" alt="Elf hero" style="--x:33%;--h:76%">
+        <img src="img/heroes/dwarf.webp" alt="Dwarf hero" style="--x:52%;--h:60%">
+        <img src="img/heroes/revenant.webp" alt="Revenant hero" style="--x:72%;--h:74%">
+        <img src="img/heroes/gnome.webp" alt="Gnome hero" style="--x:4%;--h:44%;bottom:0;z-index:2">
+        <img src="img/heroes/halfling.webp" alt="Halfling hero" style="--x:43%;--h:46%;bottom:0;z-index:2">
+        <img src="img/heroes/human.webp" alt="Human hero" style="--x:76%;--h:52%;bottom:0;z-index:2">
+      </div>
+    </div>
+  </section>
+
+  <!-- The descent: floors one after another -->
+  <section class="sec" style="padding-top:0" id="descent">
+    <div class="wrap">
+      <span class="place">Going down</span>
+      <h2 class="h-xl" style="max-width:12em">Every floor is new. Every floor is worse.</h2>
+    </div>
+    <div class="wrap descent" style="margin-top:20px">
+      <div class="descent__view" aria-hidden="true">
+        <figure data-for="0" class="is-on"><img src="img/village-golden.jpg" alt=""><figcaption>The village at golden hour</figcaption></figure>
+        <figure data-for="1"><img src="img/room.jpg" alt=""><figcaption>A torchlit room, floor 3</figcaption></figure>
+        <figure data-for="2"><img src="img/tall.jpg" alt=""><figcaption>Balconies over a tall room</figcaption></figure>
+        <figure data-for="3"><img src="img/ice.jpg" alt=""><figcaption>An ice cave, floor 5</figcaption></figure>
+        <figure data-for="4"><img src="img/fight-orc.jpg" alt=""><figcaption>An orc against the dark, floor 7</figcaption></figure>
+      </div>
+      <div class="descent__steps">
+        <article class="floor" data-step="0" data-depth="The village" data-sub="Above ground">
+          <img class="mobile-pic" src="img/village-golden-sm.jpg" alt="The village from above at golden hour" loading="lazy">
+          <div class="floor__n"><b>0</b>The village</div>
+          <h3 class="h-m">Home, for now</h3>
+          <p class="muted">Sell what you found. Have the smith mend your blade. Rest at the inn. Talk to the people who will still be here when your hero is not.</p>
+          <ul><li>A day lasts twenty real minutes, and time keeps passing while you are below</li><li>Shops, a chapel, a barber, an inn and a harbour</li></ul>
+        </article>
+        <article class="floor" data-step="1" data-depth="Floor 1" data-sub="Down the well">
+          <img class="mobile-pic" src="img/room-sm.jpg" alt="A torchlit dungeon room" loading="lazy">
+          <div class="floor__n"><b>1</b>Down the well</div>
+          <h3 class="h-m">Rooms, doors, and things in them</h3>
+          <p class="muted">Each floor is built fresh: twelve to eighteen rooms joined by doors, corridors and great halls. The stairs down are always in the room farthest from where you came in.</p>
+          <ul><li>Monsters, chests, herbs and remains to harvest</li><li>Taking the stairs heals you a little, once</li></ul>
+        </article>
+        <article class="floor" data-step="2" data-depth="Floor 3" data-sub="Tall rooms">
+          <img class="mobile-pic" src="img/tall-sm.jpg" alt="A tall room with balconies" loading="lazy">
+          <div class="floor__n"><b>3</b>Hot rooms and high places</div>
+          <h3 class="h-m">Rooms go up as well as down</h3>
+          <p class="muted">Tall rooms rise up to five levels with balconies, bridges and platforms, and some monsters wait up there. From floor two the cold rooms start; from floor three, lava cracks and old forges.</p>
+          <ul><li>Iron and chain armour from floor two, plate from floor three</li><li>Thunderstorm runes start turning up</li></ul>
+        </article>
+        <article class="floor" data-step="3" data-depth="Floor 4" data-sub="The ice caves">
+          <img class="mobile-pic" src="img/ice-sm.jpg" alt="An ice cave floor" loading="lazy">
+          <div class="floor__n"><b>4</b>The ice caves</div>
+          <h3 class="h-m">Your breath shows. Your fingers stop working.</h3>
+          <p class="muted">Whole floors freeze over. A body heat meter appears, your breath puffs, and stay too long and you catch a chill.</p>
+          <ul><li>About one floor in three is ice from here down</li><li>The Bonesteel Blade shows up in the village shop</li></ul>
+        </article>
+        <article class="floor" data-step="4" data-depth="Floor 7" data-sub="No known bottom">
+          <img class="mobile-pic" src="img/fight-orc-sm.jpg" alt="An orc hero fighting in a deep room" loading="lazy">
+          <div class="floor__n"><b>7</b>And on, and on</div>
+          <h3 class="h-m">Fifteen percent more monsters, every floor</h3>
+          <p class="muted">Deeper floors hold more, and more of them are mutated: twice the health and half again the damage. The gold and the weapons get better to match. There is no last floor.</p>
+          <ul><li>Up to twenty-four floors stay as you left them</li><li>Waystones carry you home, once you have touched them</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestiary, in the dark -->
+  <section class="sec dark" id="beasts" data-depth="Floor 7" data-sub="Something moves">
+    <div class="dark__torch" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="place">Below</span>
+      <h2 class="h-xl" style="max-width:10em">Bring a torch.</h2>
+      <p class="lede" style="margin-top:20px">Slimes with old bones floating inside them. Skeletons who wind up before they swing. Bats that go for the eyes. Mutated ones glow green and hit harder.</p>
+      <div class="dark__stage">
+        <div class="beast" style="--h:190px"><img src="img/monsters/slime.webp" alt="Slime"><div class="beast__name">Slime<small>Floor 1 down</small></div></div>
+        <div class="beast" style="--h:250px"><img src="img/monsters/skeleton.webp" alt="Skeleton"><div class="beast__name">Skeleton<small>Swings a rusty blade</small></div></div>
+        <div class="beast" style="--h:120px;align-self:start;margin-top:10px"><img src="img/monsters/bat.webp" alt="Bat"><div class="beast__name">Bat<small>Goes for the eyes</small></div></div>
+        <div class="beast" style="--h:90px"><img src="img/monsters/rat.webp" alt="Rat"><div class="beast__name">Rat<small>The sewers, first</small></div></div>
+        <div class="beast" style="--h:250px"><img src="img/monsters/skeleton-mut.webp" alt="Mutated skeleton"><div class="beast__name">Mutated skeleton<small>Twice the health</small></div></div>
+        <div class="beast" style="--h:200px"><img src="img/monsters/slime-mut.webp" alt="Mutated slime"><div class="beast__name">Mutated slime<small>Half again the damage</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A family, chapter by chapter -->
+  <section class="sec" id="family" data-depth="The chapel" data-sub="Back in the village">
+    <div class="wrap">
+      <span class="place">The part other dungeon crawlers skip</span>
+      <h2 class="h-xl" style="max-width:13em">When your hero dies, the story keeps going.</h2>
+      <p class="lede" style="margin-top:24px">Each hero has three lives. A wipe costs every hero one, and leaves a mark matched to what did it. The third one is final. Then the village says goodbye, and someone new picks up where they left off.</p>
+      <div class="chapters">
+        <article class="chap chap--a">
+          <div class="chap__pic"><video src="video/fightclip.webm" poster="video/fightclip.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+          <div class="chap__body"><span class="chap__n">One</span><h3 class="h-m">They go down</h3><p>Sword, bow, crossbow, staff or wand. Weapons wear out as you use them, so you scrap the spares to mend the one you love.</p></div>
+        </article>
+        <article class="chap chap--b">
+          <div class="chap__pic">
+            <div class="injuries">
+              <div class="lives" aria-label="Two lives left of three"><i></i><i></i><i class="out"></i></div>
+              <div class="injury">A bat at the eyes<b>Weak eyes</b></div>
+              <div class="injury">A blade<b>A limp</b></div>
+              <div class="injury">A slime<b>Weak stomach</b></div>
+              <div class="injury">A bad fall<b>Brittle bones</b></div>
+            </div>
+          </div>
+          <div class="chap__body"><span class="chap__n">Two</span><h3 class="h-m">They come back hurt</h3><p>Weak eyes blur the edges of your screen. A limp slows you down. Injuries are for life.</p></div>
+        </article>
+        <article class="chap chap--w">
+          <div class="chap__pic"><img src="img/ui-sendoff.jpg" alt="The send-off: a new grave stone by the chapel at night, Brother Caelan speaking" loading="lazy"></div>
+          <div class="chap__body"><span class="chap__n">Three</span><h3 class="h-m">The third time, they don't</h3><p>A new stone goes up by the chapel. Their partner, or whoever knew them best, says a few words from what they actually did: what they killed, how deep they got, who they were kind to.</p></div>
+        </article>
+        <article class="chap chap--tree">
+          <div class="chap__pic"><img src="img/ui-tree.jpg" alt="The family tree in the Ancestry screen, three generations" loading="lazy"></div>
+          <div class="chap__body"><span class="chap__n">Six</span><h3 class="h-m">The tree grows</h3><p>Generation after generation, with brothers and sisters your friends can play.</p></div>
+        </article>
+        <article class="chap chap--c">
+          <div class="chap__pic"><img src="img/ui-suitors.jpg" alt="Three villagers offered as the child's other parent, each with traits" loading="lazy"></div>
+          <div class="chap__body"><span class="chap__n">Four</span><h3 class="h-m">Someone to raise the child</h3><p>Court a villager while you live, or three step forward after. Their traits go into the blood too.</p></div>
+        </article>
+        <article class="chap chap--c">
+          <div class="chap__pic"><img src="img/ui-born.jpg" alt="What your parents taught you: pick two skills to keep whole" loading="lazy"></div>
+          <div class="chap__body"><span class="chap__n">Five</span><h3 class="h-m">The child keeps two</h3><p>Every skill starts from the better parent. Pick two to keep whole; the rest drop back.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heroes -->
+  <section class="sec" id="heroes" data-depth="The village" data-sub="Who you are">
+    <div class="wrap">
+      <span class="place">Eight bloodlines to mix</span>
+      <h2 class="h-xl">Who will your family be?</h2>
+      <div class="races" data-races>
+        <div class="races__stage"><img id="raceImg" src="img/heroes/dwarf.webp" alt="Dwarf hero"></div>
+        <div>
+          <h3 class="races__name" id="raceName">Dwarf</h3>
+          <div class="races__life" id="raceLife">Lives about 140 years</div>
+          <p class="races__text" id="raceText">Heavy weapons, and the hands to fix them after. Stout, bearded, and never far from a hammer.</p>
+          <div class="races__picks" role="group" aria-label="Pick a race"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A living town -->
+  <section class="vista" data-depth="The village" data-sub="Night">
+    <img src="img/village-night.jpg" alt="The village square at night, lamps lit and windows glowing" loading="lazy">
+    <div class="vista__in">
+      <div>
+        <span class="place">A living town</span>
+        <h2 class="h-xl">The village grows old with you.</h2>
+        <p class="lede" style="margin-top:22px">Villagers keep their own days: work, lunch in the square, home at dusk. Each new generation of your family moves the town on twelve years. Hair greys, children grow up, shops pass to the next in line, and the chapel yard fills.</p>
+      </div>
+      <div class="facts">
+        <div><b>12 years</b><span>pass in town each time your line goes on</span></div>
+        <div><b>20 minutes</b><span>is one day, dawn to dawn</span></div>
+        <div><b>Hearts</b><span>for every villager; kind answers and gifts win them</span></div>
+        <div><b>New faces</b><span>move in as you go deeper, and stay</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Friends -->
+  <section class="sec" id="friends" data-depth="The village" data-sub="Friends">
+    <div class="wrap friends">
+      <div>
+        <span class="place">Co-op</span>
+        <h2 class="h-xl">Bring three friends. Or adopt them.</h2>
+        <p class="lede" style="margin-top:22px">Host a game and share a five letter code. Friends come in with their own hero, or join your family. Anyone who joins your family shows up on your tree as adopted, and can carry on as part of it in their own game.</p>
+        <div class="code" aria-label="An example join code"><span>K</span><span>E</span><span>L</span><span>P</span><span>S</span></div>
+        <p class="muted" style="font-size:16px">Everyone takes their own path. One of you can be deep in the ice caves while another sells bones in town.</p>
+      </div>
+      <div class="shot show"><img src="img/lineup.jpg" alt="A hero of every race standing together in the village square" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Old and new -->
+  <section class="sec" id="rebuild" data-depth="The workshop" data-sub="The rebuild">
+    <div class="wrap">
+      <div class="twocol">
+        <div>
+          <span class="place">What is happening now</span>
+          <h2 class="h-xl">Rebuilding it from the blocks up.</h2>
+        </div>
+        <div>
+          <p class="lede">The playable demo runs on a tile grid, made by hand in code. The new world is made of blocks you can place, turn and stack in a builder, at any angle. Once it is finished, the village, the tutorial and every room will be built with it, and so can yours.</p>
+        </div>
+      </div>
+      <div class="compare" id="compare" aria-label="Drag to compare the playable demo with the new block world">
+        <img src="img/room.jpg" alt="The playable demo: a dungeon room on the tile grid">
+        <img class="compare__new" src="img/blocks-play.jpg" alt="The rebuild: a room built from blocks, lit by candles and torches">
+        <div class="compare__bar"></div>
+        <button class="compare__knob" aria-label="Drag to compare" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></button>
+        <span class="compare__tag compare__tag--old">The demo you can play</span>
+        <span class="compare__tag compare__tag--new">The rebuild</span>
+      </div>
+      <div class="twocol builder-shot">
+        <div class="shot show"><img src="img/blocks-dark.jpg" alt="The block builder with the lights off: torches and candles lighting a room" loading="lazy"></div>
+        <div>
+          <h3 class="h-m">If you can see it, you can build it</h3>
+          <p class="muted" style="margin-top:14px">Walls down to an eighth of a tile. Stairs, ladders, roofs that join into ridges and valleys by themselves. Doors that swing, lift, sink or spin. Nine kinds of light in eight colours. Then press Play and walk your hero through it.</p>
+          <div class="pieces"><span>Walls</span><span>Floors</span><span>Stairs</span><span>Ladders</span><span>Roofs</span><span>Doors</span><span>Lights</span><span class="soon">Windows</span><span class="soon">Water and lava</span><span class="soon">Moving blocks</span><span class="soon">Wiring</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built in the open -->
+  <section class="sec sec--tight" data-depth="The workshop" data-sub="Built in the open">
+    <div class="wrap">
+      <span class="place">Built in the open</span>
+      <h2 class="h-l" style="max-width:16em">Forty updates since the first step down the well on 27 November.</h2>
+      <div class="ribbon" id="ribbon"></div>
+    </div>
+  </section>
+
+  <!-- Road map teaser -->
+  <section class="sec" data-depth="Below" data-sub="What comes next">
+    <div class="wrap">
+      <div class="twocol">
+        <div><span class="place">Road map</span><h2 class="h-xl">Where we dig next.</h2></div>
+        <div><p class="lede">The playtest taught us one thing above all: nobody should get lost, and nobody should need a pop-up to find their way. People in the world will show you.</p></div>
+      </div>
+      <div class="digs">
+        <div class="dig" style="--c:var(--ember)"><div class="dig__when"><i></i>Now</div><h3 class="h-m">Nobody gets lost</h3><ul><li>The hero's own scribbled to-do list</li><li>Mum and the smith call you back</li><li>Selling with a purpose</li></ul></div>
+        <div class="dig" style="--c:var(--gold)"><div class="dig__when"><i></i>Next</div><h3 class="h-m">Things worth handing down</h3><ul><li>Make your own gear, with your mark on it</li><li>Heirlooms that remember who carried them</li><li>Seven more monsters, up to an ogre</li></ul></div>
+        <div class="dig" style="--c:var(--stone)"><div class="dig__when"><i></i>Later</div><h3 class="h-m">The wider world</h3><ul><li>Friends who grow your family tree</li><li>A shared village and trading</li><li>Your own house, farming and cooking</li></ul></div>
+      </div>
+      <p style="margin-top:34px"><a class="textlink" href="roadmap.html">See the whole road map</a></p>
+    </div>
+  </section>
+
+  <section class="well" data-depth="Floor 1" data-sub="Down the well">
+    <div class="well__ring" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="h-xl">The well is open.</h2>
+      <p class="lede">The demo plays in your browser, alone or with friends. Start with the apples, and mind the bridge.</p>
+      <a class="btn" href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the demo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="mark" href="index.html"><span class="mark__seal" aria-hidden="true">U</span><span class="mark__word">Undercroft</span></a>
+    <nav aria-label="Footer"><a href="game.html">The game</a><a href="roadmap.html">Road map</a><a href="https://oofee.github.io/undercroft-play/" target="_blank" rel="noopener">Play the demo</a></nav>
+    <span>Every picture on this site was taken in the game.</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
