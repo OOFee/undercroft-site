@@ -331,3 +331,86 @@
     lazy.forEach((v) => vio.observe(v));
   }
 })();
+
+/* Stone buttons: every .btn (and the current page in the nav) becomes a carved basalt tablet.
+   The stone is inline SVG drawn behind the real text: SVG lighting for the surface, a displaced
+   outline for chipped edges, and molten veins in the ends of the main buttons. No canvas.
+   If this script fails, the plain CSS buttons stay as they are. */
+(() => {
+  const els = [...document.querySelectorAll('.btn'), ...document.querySelectorAll('.nav__links a[aria-current="page"]')];
+  if (!els.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stone = (id, seed, s) => `<filter id="${id}" x="-12%" y="-45%" width="124%" height="200%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="${seed}" result="w"/>
+    <feDisplacementMap in="SourceAlpha" in2="w" scale="${5 * s}" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+    <feTurbulence type="turbulence" baseFrequency=".25" numOctaves="2" seed="${seed + 3}" result="cw"/>
+    <feDisplacementMap in="s1" in2="cw" scale="${1.4 * s}" xChannelSelector="R" yChannelSelector="B" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".02 .045" numOctaves="4" seed="${seed + 7}" result="l"/>
+    <feColorMatrix in="l" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="lA"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="${seed + 11}" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="gA"/>
+    <feMorphology in="shape" operator="erode" radius="${(3 * s).toFixed(1)}" result="er"/>
+    <feGaussianBlur in="er" stdDeviation="${(2.4 * s).toFixed(1)}" result="bev"/>
+    <feComposite in="bev" in2="lA" operator="arithmetic" k2=".66" k3=".18" result="h1"/>
+    <feComposite in="h1" in2="gA" operator="arithmetic" k2="1" k3=".015" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1" lighting-color="#ffdcb6" result="d"><fePointLight x="-70" y="-110" z="170"/></feDiffuseLighting>
+    <feSpecularLighting in="h" surfaceScale="6" specularConstant="1.2" specularExponent="36" lighting-color="#fff0dc" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+    <feColorMatrix in="l" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="lG"/>
+    <feFlood flood-color="#272322" result="bc"/>
+    <feComposite in="bc" in2="lG" operator="arithmetic" k1=".35" k2=".88" result="col"/>
+    <feComposite in="d" in2="col" operator="arithmetic" k1="2" result="lit"/>
+    <feComposite in="sp" in2="lit" operator="arithmetic" k2=".85" k3="1" result="lit2"/>
+    <feComposite in="lit2" in2="shape" operator="in" result="face"/>
+    <feOffset in="shape" dy="${(4 * s).toFixed(1)}" result="sideA"/>
+    <feComposite in="col" in2="sideA" operator="arithmetic" k2=".6" result="sideC"/>
+    <feComposite in="sideC" in2="sideA" operator="in" result="side"/>
+    <feGaussianBlur in="shape" stdDeviation="${s < 1 ? 3 : 5}" result="sb"/>
+    <feOffset in="sb" dy="${s < 1 ? 5 : 9}" result="so"/>
+    <feColorMatrix in="so" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .8 0" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="side"/><feMergeNode in="face"/></feMerge></filter>`;
+
+  const veins = (id, seed, s) => `<filter id="${id}" x="-12%" y="-45%" width="124%" height="200%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="${seed}" result="w"/>
+    <feDisplacementMap in="SourceAlpha" in2="w" scale="${5 * s}" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+    <feTurbulence type="turbulence" baseFrequency=".25" numOctaves="2" seed="${seed + 3}" result="cw"/>
+    <feDisplacementMap in="s1" in2="cw" scale="${1.4 * s}" xChannelSelector="R" yChannelSelector="B" result="shape"/>
+    <feMorphology in="shape" operator="erode" radius="${(5 * s).toFixed(1)}" result="inner"/>
+    <feTurbulence type="turbulence" baseFrequency=".045 .11" numOctaves="3" seed="${seed + 21}" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 .5  0 0 0 0 .12  -5.5 0 0 0 1.15" result="v"/>
+    <feComposite in="v" in2="inner" operator="in" result="v2"/>
+    <feComposite in="v2" in2="SourceGraphic" operator="in" result="v3"/>
+    <feGaussianBlur in="v3" stdDeviation="1.2" result="vb"/>
+    <feGaussianBlur in="v3" stdDeviation="4.5" result="vb2"/>
+    <feColorMatrix in="v3" type="matrix" values="1 0 0 0 0  0 1 0 0 .35  0 0 1 0 .5  0 0 0 1 0" result="core"/>
+    <feMerge><feMergeNode in="vb2"/><feMergeNode in="vb2"/><feMergeNode in="vb"/><feMergeNode in="core"/></feMerge></filter>`;
+
+  const live = [];
+  els.forEach((el, i) => {
+    try {
+      const btn = el.classList.contains('btn');
+      const lit = btn && !el.classList.contains('btn--ghost');
+      const small = !btn || !!el.closest('.nav, .desk__ctl') || el.offsetHeight < 50;
+      const s = small ? .7 : 1, rx = small ? 5 : 7;
+      const id = 'stn' + i, seed = 4 + (i * 13) % 83;
+      let html = `<svg class="st-l st-stone" aria-hidden="true" focusable="false"><defs>${stone(id, seed, s)}</defs><rect width="100%" height="100%" rx="${rx}" fill="#fff" filter="url(#${id})"/></svg>`;
+      if (lit) {
+        html += `<svg class="st-l st-vein" aria-hidden="true" focusable="false"><defs>${veins(id + 'v', seed, s)}
+          <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+          <rect width="100%" height="100%" rx="${rx}" fill="url(#${id}g)" filter="url(#${id}v)"/></svg>`;
+        if (!small && !reduced) html += '<i class="st-mote" aria-hidden="true"></i>'.repeat(5);
+        live.push(el);
+      }
+      el.insertAdjacentHTML('afterbegin', html);
+      el.classList.add('is-stone');
+      if (!btn) el.classList.add('is-stone--tag');
+      if (small) el.classList.add('is-stone--sm');
+    } catch (e) { /* leave the plain button */ }
+  });
+
+  /* Veins only breathe while on screen */
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)));
+    live.forEach((el) => io.observe(el));
+  }
+})();

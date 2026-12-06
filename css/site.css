@@ -669,9 +669,9 @@ button.plat, a.plat { font-family: inherit; line-height: 1; cursor: pointer; tex
 .shaft { position: relative; padding-left: clamp(70px, 11vw, 170px); }
 .shaft::before { content: ''; position: absolute; left: clamp(28px, 4.8vw, 74px); top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--kin), var(--ember) 30%, var(--gold) 55%, rgba(217, 173, 104, 0.25) 85%, transparent); }
 .stage { position: relative; padding: 60px 0 40px; }
-/* Phones have no side gauge, so the bucket rides down the shaft line instead. */
-.shaft__rope, .shaft__bucket { display: none; }
-@media (max-width: 900px) {
+/* The road map's bucket rides down the shaft line (every width); the side gauge is not needed there. */
+body[data-page="roadmap"] .gauge { display: none; }
+@media all {
   .shaft__rope, .shaft__bucket { display: block; position: absolute; z-index: 2; pointer-events: none; }
   .shaft__rope { left: calc(clamp(28px, 4.8vw, 74px) - 1px); top: 0; width: 4px; height: 0; border-radius: 2px;
     background: repeating-linear-gradient(-55deg, #e8c48a 0 3px, #a87a44 3px 5px); box-shadow: 0 0 8px rgba(255, 164, 86, 0.45); }
@@ -1037,3 +1037,59 @@ html, body { overflow-x: clip; }
   .hero__plat-row { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero__plat-row .plat { height: 42px; padding: 0 6px; }
 }
+
+/* ---------- Stone buttons ----------
+   js/site.js adds .is-stone and draws carved basalt behind the text (inline SVG).
+   Main buttons get molten veins; ghost buttons are the same stone, unlit. Without JS the pills above stay. */
+.btn.is-stone, .is-stone--tag { position: relative; isolation: isolate; }
+.btn.is-stone {
+  height: 56px; padding: 0 36px; gap: 11px; border-radius: 0; border: 0;
+  background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  font: 400 20px/1 'IM Fell English SC', Georgia, serif; font-variation-settings: normal; letter-spacing: .03em; white-space: nowrap;
+  color: #fbf0dc; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 236, 210, .1), 0 0 10px rgba(255, 128, 40, .5);
+  transition: transform .22s var(--ease), color .3s, text-shadow .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn.is-stone:hover { transform: translateY(-2px); box-shadow: none; color: #fffaf0; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 6px rgba(255, 200, 130, .8), 0 0 18px rgba(255, 120, 40, .8); }
+.btn.is-stone:active { transform: translateY(2px); transition-duration: .06s; }
+.btn.is-stone:focus-visible, .is-stone--tag:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 6px; border-radius: 6px; }
+.btn--ghost.is-stone { color: #ebe1cf; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 236, 210, .1); }
+.btn--ghost.is-stone:hover { color: #fff8ea; box-shadow: none; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 12px rgba(255, 200, 140, .25); }
+.btn.is-stone svg:not(.st-l), .oc .btn.is-stone .play-ico { width: 14px; height: 14px; color: #ffdcae; flex: none; filter: drop-shadow(0 0 4px rgba(255, 140, 50, .85)); }
+.is-stone > .st-l { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.is-stone > .st-stone { z-index: -2; }
+.is-stone > .st-vein { z-index: -1; opacity: .42; will-change: opacity; animation: st-breathe 5s ease-in-out infinite; transition: opacity .35s; }
+.is-stone:hover > .st-vein, .is-stone:focus-visible > .st-vein { animation: none; opacity: 1; }
+.is-stone.is-away > .st-vein { animation-play-state: paused; }
+@keyframes st-breathe { 0%, 100% { opacity: .32; } 50% { opacity: .56; } }
+/* embers rise off a lit stone on hover */
+.st-mote { position: absolute; bottom: 30%; width: 3px; height: 3px; border-radius: 50%; background: #ffd29a; box-shadow: 0 0 6px 2px rgba(255, 150, 60, .75); opacity: 0; pointer-events: none; }
+.btn.is-stone:hover .st-mote { animation: st-rise 1.9s ease-out infinite; }
+.st-mote:nth-of-type(1) { left: 14%; }
+.st-mote:nth-of-type(2) { left: 30%; animation-delay: .55s !important; width: 2px; height: 2px; }
+.st-mote:nth-of-type(3) { left: 55%; animation-delay: .25s !important; }
+.st-mote:nth-of-type(4) { left: 74%; animation-delay: 1.1s !important; width: 2px; height: 2px; }
+.st-mote:nth-of-type(5) { left: 88%; animation-delay: .8s !important; }
+@keyframes st-rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -46px); } }
+/* sizes */
+.nav .btn.is-stone { height: 42px; padding: 0 22px; font-size: 16.5px; }
+.desk__ctl .btn.is-stone, .desk__ctl .btn.is-stone:hover { height: 44px; padding: 0 20px; border-radius: 0; background: none; box-shadow: none; font: 400 17px/1 'IM Fell English SC', Georgia, serif; }
+#shippedMore.is-stone { font-size: 17px !important; }
+/* the page you are on: a small carved stone among plain links */
+.nav__links a.is-stone--tag, .nav__links a.is-stone--tag:hover { background: none; border-radius: 0; color: #f4ead6; padding: 8px 16px; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 236, 210, .1); }
+@media (max-width: 760px) {
+  .nav .btn.is-stone { height: 44px; padding: 0 16px; font-size: 15.5px; }
+  .nav.is-open .nav__links a.is-stone--tag { align-self: flex-start; padding: 10px 16px; margin: 4px 0 4px -16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-stone, .btn.is-stone:hover, .btn.is-stone:active { transform: none; transition: none; }
+  .is-stone > .st-vein { animation: none; opacity: .5; transition: none; }
+  .st-mote { display: none; }
+}
+/* Touch screens can't hover: lit stones glow all the time, with embers rising slowly. */
+@media (hover: none) {
+  .btn.is-stone:not(.btn--ghost) { color: #fffaf0; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 6px rgba(255, 200, 130, .8), 0 0 18px rgba(255, 120, 40, .8); }
+  .btn.is-stone:not(.btn--ghost) > .st-vein { animation: none; opacity: 1; }
+  .btn.is-stone:not(.btn--ghost) .st-mote { animation: st-rise 2.6s ease-out infinite; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) { .btn.is-stone .st-mote { animation: none; } }

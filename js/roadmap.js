@@ -70,7 +70,9 @@
   const more = document.getElementById('shippedMore');
   more?.addEventListener('click', () => {
     sh.classList.toggle('is-all');
-    more.textContent = sh.classList.contains('is-all') ? 'Show fewer' : `Show all ${window.UC.releases.length}`;
+    /* change only the words: the button may hold a drawn stone (see site.js) */
+    const words = [...more.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()) || more;
+    words.textContent = sh.classList.contains('is-all') ? 'Show fewer' : `Show all ${window.UC.releases.length}`;
   });
   if (location.hash.startsWith('#v')) sh.classList.add('is-all');
 })();
