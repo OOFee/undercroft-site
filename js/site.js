@@ -3,7 +3,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* Nav: solid once you leave the top; menu button on phones. */
   const nav = $('#nav');
@@ -101,55 +100,6 @@
     floors.forEach((f) => fio.observe(f));
   }
 
-  /* Bring a torch: monsters show only where the light falls. */
-  const dark = $('.dark');
-  if (dark) {
-    const beasts = $$('.beast', dark);
-    const light = (x, y) => {
-      const r = dark.getBoundingClientRect();
-      dark.style.setProperty('--mx', `${x - r.left}px`);
-      dark.style.setProperty('--my', `${y - r.top}px`);
-      const reach = Math.max(220, Math.min(380, r.width * 0.24));
-      beasts.forEach((b) => {
-        const br = b.getBoundingClientRect();
-        const d = Math.hypot(br.left + br.width / 2 - x, br.top + br.height * 0.45 - y);
-        const k = Math.max(0, 1 - d / reach);
-        b.style.setProperty('--lit', (0.16 + k * 0.92).toFixed(3));
-        b.style.setProperty('--sat', (0.4 + k * 0.7).toFixed(3));
-        b.style.setProperty('--lit-o', Math.min(1, k * 1.8).toFixed(3));
-      });
-    };
-    if (reduced) {
-      beasts.forEach((b) => { b.style.setProperty('--lit', '1'); b.style.setProperty('--sat', '1'); b.style.setProperty('--lit-o', '1'); });
-    } else if (fine) {
-      const hint = document.createElement('div');
-      hint.className = 'dark__hint';
-      hint.textContent = 'Move your light over them';
-      dark.appendChild(hint);
-      dark.addEventListener('pointermove', (e) => light(e.clientX, e.clientY));
-      dark.addEventListener('pointerleave', () => beasts.forEach((b) => { b.style.setProperty('--lit', '0.16'); b.style.setProperty('--sat', '0.4'); b.style.setProperty('--lit-o', '0'); }));
-    } else {
-      // Touch: tap to hold the torch there; until then it wanders on its own.
-      let t0 = performance.now();
-      let held = false;
-      let on = false;
-      const wander = (t) => {
-        if (!held && on) {
-          const r = dark.getBoundingClientRect();
-          const k = ((t - t0) / 9000) % 1;
-          const x = r.left + r.width * (0.12 + 0.76 * (0.5 - 0.5 * Math.cos(k * Math.PI * 2)));
-          const y = r.top + r.height * (0.62 + 0.08 * Math.sin(k * Math.PI * 4));
-          light(x, y);
-        }
-        requestAnimationFrame(wander);
-      };
-      new IntersectionObserver((es) => { on = es[0].isIntersecting; }).observe(dark);
-      requestAnimationFrame(wander);
-      dark.addEventListener('pointerdown', (e) => { held = true; light(e.clientX, e.clientY); });
-      dark.addEventListener('pointermove', (e) => { if (held) light(e.clientX, e.clientY); });
-    }
-  }
-
   /* Heroes: pick a race. */
   const racesEl = $('[data-races]');
   if (racesEl && window.UC) {
@@ -197,6 +147,35 @@
     });
   }
 
+  /* Phones: the bucket goes down the road map's shaft line as you scroll. */
+  const shaft = $('.shaft');
+  const sBucket = $('.shaft__bucket');
+  if (shaft && sBucket) {
+    const rope = $('.shaft__rope');
+    const move = () => {
+      const r = shaft.getBoundingClientRect();
+      const y = Math.max(0, Math.min(r.height, innerHeight * 0.5 - r.top));
+      sBucket.style.top = `${y}px`;
+      rope.style.height = `${y}px`;
+    };
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', move);
+    move();
+  }
+
+  /* Hero platforms: Steam and Mobile say "Coming soon" when pressed. */
+  $$('.plat[data-soon]').forEach((b) => {
+    const t = $('.plat__t', b);
+    const name = t.textContent;
+    let timer = 0;
+    b.addEventListener('click', () => {
+      clearTimeout(timer);
+      const swap = (txt, on) => { t.classList.add('is-swap'); setTimeout(() => { t.textContent = txt; b.classList.toggle('is-soon', on); t.classList.remove('is-swap'); }, 180); };
+      if (!b.classList.contains('is-soon')) swap('Coming soon', true);
+      timer = setTimeout(() => swap(name, false), 2200);
+    });
+  });
+
   /* Old and new: drag to compare. */
   const cmp = $('#compare');
   if (cmp) {
@@ -236,18 +215,76 @@
     }
   }
 
-  /* Releases: every x.y.0 version from the game's changelog. */
-  const ribbon = $('#ribbon');
-  if (ribbon && window.UC) {
-    UC.releases.forEach((r) => {
-      const a = document.createElement('a');
-      a.href = `roadmap.html#v${r.v}`;
-      a.title = r.key;
-      a.innerHTML = '<small></small><span></span>';
-      a.firstChild.textContent = r.v;
-      a.lastChild.textContent = r.title;
-      ribbon.appendChild(a);
-    });
+  /* Built in the open: every x.y.0 release from the game's changelog types out on the gnome's screen. */
+  const deskStage = $('#deskStage');
+  if (deskStage && window.UC) {
+    const R = UC.releases;
+    const glass = $('#deskGlass');
+    const lines = $('.glass__lines', glass);
+    const num = $('#deskNum');
+    const now = $('#deskNow');
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; };
+    // The monitor's glass, as fractions of each clip's own frame (top left, top right, bottom left, bottom right),
+    // written by the recorder next to the clips, so a new camera can never leave the words off the glass. Which clip
+    // is showing is read from the video itself, and the corners go through the same cover crop the browser uses.
+    const small = matchMedia('(max-width: 760px)').matches;
+    const video = $('video', deskStage);
+    let quads = null;
+    const adj = (m) => [m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4], m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5], m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]];
+    const mm = (a, b) => { const c = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let t = 0; for (let k = 0; k < 3; k++) t += a[3 * i + k] * b[3 * k + j]; c[3 * i + j] = t; } return c; };
+    const mv = (m, v) => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]];
+    const basis = (p) => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mv(adj(m), [p[3][0], p[3][1], 1]); return mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); };
+    const place = () => {
+      const w = glass.offsetWidth, h = glass.offsetHeight, W = deskStage.clientWidth, H = deskStage.clientHeight;
+      if (!W || !H || !quads) return;
+      const a = video.videoWidth ? video.videoWidth / video.videoHeight : small ? 1 : 16 / 9;
+      const quad = a > 1.2 ? quads.wide : quads.square;
+      const s = Math.max(W / a, H);
+      const ox = (W - a * s) / 2, oy = (H - s) / 2;
+      // a hair inside the bezel, so nothing ever sits on the frame
+      const cx = quad.reduce((t, p) => t + p[0], 0) / 4, cy = quad.reduce((t, p) => t + p[1], 0) / 4;
+      const pts = quad.map(([x, y]) => [ox + (cx + (x - cx) * 0.97) * a * s, oy + (cy + (y - cy) * 0.97) * s]);
+      const t = mm(basis(pts), adj(basis([[0, 0], [w, 0], [0, h], [w, h]])));
+      const n = t.map((x) => x / t[8]);
+      glass.style.transform = `matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,1)`;
+      glass.classList.add('is-placed');
+    };
+    fetch('video/devdesk-screen.json').then((r) => r.json()).then((q) => { quads = q; place(); }).catch(() => {});
+    video.addEventListener('loadedmetadata', place);
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(deskStage); else { place(); addEventListener('resize', place); }
+
+    const keep = small ? 5 : 9;
+    const show = (k) => {
+      const r = R[k];
+      const line = mk('div', 'glass__line', '');
+      line.append(mk('span', 'v', r.v), mk('span', '', r.title));
+      lines.append(line);
+      while (lines.children.length > keep) lines.firstChild.remove();
+      num.textContent = r.v;
+      now.firstChild.textContent = r.title;
+      now.lastChild.textContent = r.key;
+    };
+    let i = 0, timer = 0, started = false;
+    const run = () => {
+      clearTimeout(timer);
+      if (i >= R.length) return;
+      show(i++);
+      if (i < R.length) timer = setTimeout(run, i < 4 ? 900 : 620);
+    };
+    const replay = () => {
+      lines.textContent = '';
+      i = 0;
+      if (reduced) { R.forEach((_, k) => show(k)); i = R.length; } else run();
+    };
+    $('#deskReplay').addEventListener('click', replay);
+    // The finished state is there from the start; the typing runs the first time the desk comes on screen.
+    R.forEach((_, k) => show(k));
+    if (!reduced) {
+      new IntersectionObserver((es) => { if (!started && es[0].isIntersecting) { started = true; replay(); } }, { threshold: 0.4 }).observe(deskStage);
+    }
+    // Less motion: every update as a plain list under the still picture.
+    const all = $('#deskAll');
+    R.forEach((r) => { const li = mk('li', '', ''); li.append(mk('b', '', r.v), mk('span', '', r.title)); all.append(li); });
   }
 
   /* Field guide: highlight the chapter you are reading. */
@@ -260,5 +297,25 @@
       map.get(e.target.id)?.classList.add('is-on');
     }), { rootMargin: '-40% 0px -55% 0px' });
     $$('.chapter[id]').forEach((c) => tio.observe(c));
+  }
+
+  /* Phones: smaller posters; clips below the fold load and play only while on screen. */
+  const phone = matchMedia('(max-width: 760px)').matches;
+  if (phone) $$('video[data-poster-m]').forEach((v) => { v.poster = v.dataset.posterM; });
+  const lazy = $$('video.lazyvid');
+  if (lazy.length) {
+    const start = (v) => {
+      if (!v.dataset.ready) {
+        $$('source[data-src]', v).forEach((s) => { s.src = s.dataset.src; });
+        v.dataset.ready = '1';
+        v.load();
+      }
+      if (!reduced) v.play().catch(() => {});
+    };
+    const vio = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && v.offsetParent !== null) start(v); else if (v.dataset.ready) v.pause();
+    }), { rootMargin: '200px 0px' });
+    lazy.forEach((v) => vio.observe(v));
   }
 })();
