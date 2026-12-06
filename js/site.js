@@ -363,64 +363,72 @@
   }
 })();
 
-/* Stone buttons: every .btn (and the current page in the nav) becomes a smooth river stone of warm smoky basalt.
-   The stone is inline SVG drawn behind the real text: SVG lighting for a soft dome, gentle edges, and on the
-   main buttons a warm ember light glowing up from inside, a small glowing coal with a play mark, and embers.
-   No canvas, no CSS filters on HTML. If this script fails, the plain CSS buttons stay as they are. */
+/* Stone buttons: every .btn (and the current page in the nav) becomes a carved basalt tablet.
+   The stone is inline SVG drawn behind the real text: SVG lighting for the surface, a displaced
+   outline for chipped edges, and molten veins in the ends of the main buttons. No canvas.
+   If this script fails, the plain CSS buttons stay as they are. */
 (() => {
   const els = [...document.querySelectorAll('.btn'), ...document.querySelectorAll('.nav__links a[aria-current="page"]')];
   if (!els.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const stone = (id, seed, s) => `<filter id="${id}" x="-8%" y="-40%" width="116%" height="190%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
-    <feTurbulence type="fractalNoise" baseFrequency=".010 .028" numOctaves="2" seed="${seed}" result="w"/>
-    <feDisplacementMap in="SourceAlpha" in2="w" scale="${(2.2 * s).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".016 .04" numOctaves="3" seed="${seed + 7}" result="l"/>
+  const stone = (id, seed, s) => `<filter id="${id}" x="-12%" y="-45%" width="124%" height="200%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="${seed}" result="w"/>
+    <feDisplacementMap in="SourceAlpha" in2="w" scale="${5 * s}" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+    <feTurbulence type="turbulence" baseFrequency=".25" numOctaves="2" seed="${seed + 3}" result="cw"/>
+    <feDisplacementMap in="s1" in2="cw" scale="${1.4 * s}" xChannelSelector="R" yChannelSelector="B" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".02 .045" numOctaves="4" seed="${seed + 7}" result="l"/>
     <feColorMatrix in="l" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="lA"/>
-    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${seed + 11}" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="${seed + 11}" result="g"/>
     <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="gA"/>
-    <feGaussianBlur in="shape" stdDeviation="${(4.2 * s).toFixed(1)}" result="bev"/>
-    <feComposite in="bev" in2="lA" operator="arithmetic" k2=".9" k3=".03" result="h1"/>
-    <feComposite in="h1" in2="gA" operator="arithmetic" k2="1" k3=".003" result="h"/>
-    <feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1.05" lighting-color="#ffe4c8" result="d"><feDistantLight azimuth="245" elevation="52"/></feDiffuseLighting>
-    <feSpecularLighting in="h" surfaceScale="5" specularConstant=".55" specularExponent="30" lighting-color="#fff2e2" result="sp"><feDistantLight azimuth="250" elevation="38"/></feSpecularLighting>
+    <feMorphology in="shape" operator="erode" radius="${(3 * s).toFixed(1)}" result="er"/>
+    <feGaussianBlur in="er" stdDeviation="${(2.4 * s).toFixed(1)}" result="bev"/>
+    <feComposite in="bev" in2="lA" operator="arithmetic" k2=".66" k3=".18" result="h1"/>
+    <feComposite in="h1" in2="gA" operator="arithmetic" k2="1" k3=".015" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1" lighting-color="#ffdcb6" result="d"><fePointLight x="-70" y="-110" z="170"/></feDiffuseLighting>
+    <feSpecularLighting in="h" surfaceScale="6" specularConstant="1.2" specularExponent="36" lighting-color="#fff0dc" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
     <feColorMatrix in="l" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="lG"/>
-    <feFlood flood-color="#2c231d" result="bc"/>
-    <feComposite in="bc" in2="lG" operator="arithmetic" k1=".7" k2=".72" result="col"/>
-    <feComposite in="d" in2="col" operator="arithmetic" k1="1.35" result="lit"/>
-    <feComposite in="sp" in2="lit" operator="arithmetic" k2=".5" k3="1" result="lit2"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="${seed + 5}" result="sn"/>
-    <feColorMatrix in="sn" type="matrix" values="0 0 0 0 .86  0 0 0 0 .76  0 0 0 0 .64  0 14 0 0 -9.3" result="spk"/>
-    <feComposite in="spk" in2="lit2" operator="arithmetic" k2=".12" k3="1" result="lit3"/>
-    <feComposite in="lit3" in2="shape" operator="in" result="face"/>
-    <feOffset in="shape" dy="${(3 * s).toFixed(1)}" result="sideA"/>
-    <feComposite in="col" in2="sideA" operator="arithmetic" k2=".55" result="sideC"/>
+    <feFlood flood-color="#272322" result="bc"/>
+    <feComposite in="bc" in2="lG" operator="arithmetic" k1=".35" k2=".88" result="col"/>
+    <feComposite in="d" in2="col" operator="arithmetic" k1="2" result="lit"/>
+    <feComposite in="sp" in2="lit" operator="arithmetic" k2=".85" k3="1" result="lit2"/>
+    <feComposite in="lit2" in2="shape" operator="in" result="face"/>
+    <feOffset in="shape" dy="${(4 * s).toFixed(1)}" result="sideA"/>
+    <feComposite in="col" in2="sideA" operator="arithmetic" k2=".6" result="sideC"/>
     <feComposite in="sideC" in2="sideA" operator="in" result="side"/>
-    <feGaussianBlur in="shape" stdDeviation="${s < 1 ? 3 : 6}" result="sb"/>
-    <feOffset in="sb" dy="${s < 1 ? 4 : 8}" result="so"/>
-    <feColorMatrix in="so" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0" result="sh"/>
+    <feGaussianBlur in="shape" stdDeviation="${s < 1 ? 3 : 5}" result="sb"/>
+    <feOffset in="sb" dy="${s < 1 ? 5 : 9}" result="so"/>
+    <feColorMatrix in="so" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .8 0" result="sh"/>
     <feMerge><feMergeNode in="sh"/><feMergeNode in="side"/><feMergeNode in="face"/></feMerge></filter>`;
 
-  // Ember light from inside the lower half, catching the bottom rim. Its own layer, so it can breathe and brighten.
-  const glow = (id, rx, s) => `<defs><clipPath id="${id}c"><rect width="100%" height="100%" rx="${rx}"/></clipPath>
-      <radialGradient id="${id}r" cx=".5" cy="1.12" r=".78"><stop offset="0" stop-color="#ffc27a" stop-opacity=".95"/><stop offset=".42" stop-color="#ff8a3a" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#ffb066" stop-opacity="0"/><stop offset="1" stop-color="#ffcf8f" stop-opacity=".9"/></linearGradient></defs>
-    <g clip-path="url(#${id}c)"><rect width="100%" height="100%" fill="url(#${id}r)"/><rect width="100%" height="100%" rx="${rx}" fill="none" stroke="url(#${id}e)" stroke-width="${(2.8 * s).toFixed(1)}"/></g>`;
+  const veins = (id, seed, s) => `<filter id="${id}" x="-12%" y="-45%" width="124%" height="200%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="${seed}" result="w"/>
+    <feDisplacementMap in="SourceAlpha" in2="w" scale="${5 * s}" xChannelSelector="R" yChannelSelector="G" result="s1"/>
+    <feTurbulence type="turbulence" baseFrequency=".25" numOctaves="2" seed="${seed + 3}" result="cw"/>
+    <feDisplacementMap in="s1" in2="cw" scale="${1.4 * s}" xChannelSelector="R" yChannelSelector="B" result="shape"/>
+    <feMorphology in="shape" operator="erode" radius="${(5 * s).toFixed(1)}" result="inner"/>
+    <feTurbulence type="turbulence" baseFrequency=".045 .11" numOctaves="3" seed="${seed + 21}" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 .5  0 0 0 0 .12  -5.5 0 0 0 1.15" result="v"/>
+    <feComposite in="v" in2="inner" operator="in" result="v2"/>
+    <feComposite in="v2" in2="SourceGraphic" operator="in" result="v3"/>
+    <feGaussianBlur in="v3" stdDeviation="1.2" result="vb"/>
+    <feGaussianBlur in="v3" stdDeviation="4.5" result="vb2"/>
+    <feColorMatrix in="v3" type="matrix" values="1 0 0 0 0  0 1 0 0 .35  0 0 1 0 .5  0 0 0 1 0" result="core"/>
+    <feMerge><feMergeNode in="vb2"/><feMergeNode in="vb2"/><feMergeNode in="vb"/><feMergeNode in="core"/></feMerge></filter>`;
 
-  const PLAY = '<span class="st-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></span>';
   const live = [];
   els.forEach((el, i) => {
     try {
       const btn = el.classList.contains('btn');
       const lit = btn && !el.classList.contains('btn--ghost');
-      // Small stones (top bar, the gnome's desk, the current page): a lighter stone inside a 44px tap target.
       const small = !btn || !!el.closest('.nav, .desk__ctl') || el.offsetHeight < 50;
-      const s = small ? 0.75 : 1, h = el.offsetHeight - (small ? 8 : 0), rx = Math.max(6, Math.round(h * 0.36));
-      const id = 'stn' + i, seed = 5 + (i * 17) % 79;
+      const s = small ? .7 : 1, rx = small ? 5 : 7;
+      const id = 'stn' + i, seed = 4 + (i * 13) % 83;
       let html = `<svg class="st-l st-stone" aria-hidden="true" focusable="false"><defs>${stone(id, seed, s)}</defs><rect width="100%" height="100%" rx="${rx}" fill="#fff" filter="url(#${id})"/></svg>`;
       if (lit) {
-        el.querySelectorAll(':scope > svg').forEach((x) => x.remove());
-        html += `<svg class="st-l st-glow" aria-hidden="true" focusable="false">${glow(id + 'g', rx, s)}</svg>` + PLAY;
+        html += `<svg class="st-l st-vein" aria-hidden="true" focusable="false"><defs>${veins(id + 'v', seed, s)}
+          <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+          <rect width="100%" height="100%" rx="${rx}" fill="url(#${id}g)" filter="url(#${id}v)"/></svg>`;
         if (!small && !reduced) html += '<i class="st-mote" aria-hidden="true"></i>'.repeat(5);
         live.push(el);
       }
@@ -431,7 +439,7 @@
     } catch (e) { /* leave the plain button */ }
   });
 
-  /* The ember light only breathes while on screen */
+  /* Veins only breathe while on screen */
   if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)));
     live.forEach((el) => io.observe(el));
