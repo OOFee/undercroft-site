@@ -229,6 +229,7 @@
     // is showing is read from the video itself, and the corners go through the same cover crop the browser uses.
     const small = matchMedia('(max-width: 760px)').matches;
     const video = $('video', deskStage);
+    const over = $('#deskOver');
     let quads = null;
     const adj = (m) => [m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4], m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5], m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]];
     const mm = (a, b) => { const c = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let t = 0; for (let k = 0; k < 3; k++) t += a[3 * i + k] * b[3 * k + j]; c[3 * i + j] = t; } return c; };
@@ -247,9 +248,20 @@
       const t = mm(basis(pts), adj(basis([[0, 0], [w, 0], [0, h], [w, h]])));
       const n = t.map((x) => x / t[8]);
       glass.style.transform = `matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,1)`;
+      // the mask (what stands in front of the glass) laid on the same cover box as the clip
+      const key = a > 1.2 ? 'wide' : 'square';
+      if (quads.mask) {
+        const url = `url("video/${quads.mask[key]}?v=${quads.v || 0}")`;
+        for (const p of ['maskImage', 'webkitMaskImage']) over.style[p] = url;
+        for (const p of ['maskSize', 'webkitMaskSize']) over.style[p] = `${a * s}px ${s}px`;
+        for (const p of ['maskPosition', 'webkitMaskPosition']) over.style[p] = `${ox}px ${oy}px`;
+      }
+      // and if his head covers the glass's left edge, the lines start just past it
+      const pad = (quads.pad && quads.pad[key]) || 0;
+      lines.style.paddingLeft = pad ? `${(small ? 14 : 28) + pad * w}px` : '';
       glass.classList.add('is-placed');
     };
-    fetch('video/devdesk-screen.json').then((r) => r.json()).then((q) => { quads = q; place(); }).catch(() => {});
+    fetch('video/devdesk-screen.json', { cache: 'no-cache' }).then((r) => r.json()).then((q) => { quads = q; place(); }).catch(() => {});
     video.addEventListener('loadedmetadata', place);
     if ('ResizeObserver' in window) new ResizeObserver(place).observe(deskStage); else { place(); addEventListener('resize', place); }
 
