@@ -684,3 +684,7 @@ h1, h2, h3, h4, .display, .races__name, .mark__word {
 .h-m { line-height: 1.1; }
 .races__name { font-size: clamp(48px, 5.8vw, 92px); line-height: 0.95; }
 .mark__word { font-size: 24px; }
+
+/* ---------- Logo (2026-12-06, final): woven square + sword, Jost wordmark ---------- */
+.mark__logo { width: auto; height: 38px; }
+.mark__word { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: .3em; text-transform: uppercase; margin-right: -.3em; }
