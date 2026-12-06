@@ -278,7 +278,9 @@
   }
 
   // Scroll: the section is tall; the book sticks. First the cover opens, then p runs 0..N, one generation per screen.
-  const raw = () => (innerHeight * 0.55 - root.getBoundingClientRect().top) / innerHeight;
+  // On phones each generation takes half a screen of scroll (the section is shorter to match, see .ftree in the CSS).
+  const step = () => (wide.matches ? 1 : 0.5);
+  const raw = () => (innerHeight * 0.55 - root.getBoundingClientRect().top) / (innerHeight * step());
   let raf = 0;
   const tick = () => {
     raf = 0;
@@ -291,6 +293,6 @@
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener('resize', tick);
-  D.forEach((d, i) => { d.onclick = () => scrollTo({ top: root.getBoundingClientRect().top + scrollY + (i + 0.9 + OPEN[1] - 0.55) * innerHeight, behavior: 'smooth' }); });
+  D.forEach((d, i) => { d.onclick = () => scrollTo({ top: root.getBoundingClientRect().top + scrollY + ((i + 0.9 + OPEN[1]) * step() - 0.55) * innerHeight, behavior: 'smooth' }); });
   tick();
 })();
