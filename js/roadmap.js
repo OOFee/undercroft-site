@@ -1,4 +1,4 @@
-/* Road map page: the key features only, picked from the Undercroft Hub's road map research (2 December). */
+/* Road map page: the key features only, picked from the Undercroft Hub's road map research. */
 (() => {
   const I = (title, text) => ({ title, text });
   const STAGES = [
@@ -64,8 +64,7 @@
   [...window.UC.releases].reverse().forEach((r) => {
     const d = el('div', '');
     d.id = `v${r.v}`;
-    const date = new Date(r.date + 'T12:00:00');
-    d.append(el('small', '', `${r.v}, ${date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`), el('b', '', r.title), el('span', '', r.key));
+    d.append(el('small', '', `Version ${r.v}`), el('b', '', r.title), el('span', '', r.key));
     sh.append(d);
   });
   const more = document.getElementById('shippedMore');
