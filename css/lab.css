@@ -787,12 +787,10 @@ html[data-theme=dawn] .lab-frame:hover .lab-frame__cap b { color: #5a3214; }
   .wo-theme__thumb { transform: translateX(calc(var(--i, 2) * 28px)); }
 }
 
-/* Phones (and any screen that can't hover): Play stones always wear the full hover look, lit and pressed in */
+/* Phones (and any screen that can't hover): Play stones always glow, but stay raised until actually pressed */
 @media (hover: none), (max-width: 760px) {
   .btn.is-stone:not(.btn--ghost) { color: #fffaf0; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 6px rgba(255, 200, 130, .8), 0 0 18px rgba(255, 120, 40, .8); }
   .btn.is-stone:not(.btn--ghost) > .st-vein { animation: none; opacity: 1; filter: brightness(1.2); }
-  .btn.is-stone:not(.btn--ghost) > .st-sink { opacity: 1; }
-  .btn.is-stone:not(.btn--ghost) > .st-t { transform: translateY(1.5px); }
   .btn.is-stone:not(.btn--ghost) .st-mote { animation: st-rise 2.6s ease-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .btn.is-stone .st-mote { animation: none !important; } }
