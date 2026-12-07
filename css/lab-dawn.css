@@ -1,0 +1,232 @@
+/* Design lab (test branch only): the village in the early morning. Every rule is scoped to html[data-theme=dawn].
+   Parchment and morning light instead of the dark earth; ink instead of cream; the gold goes a deeper ochre so it
+   still reads on a light page. The stone buttons stay dark basalt: in daylight they read as real carved stone. */
+html[data-theme=dawn] {
+  --pit: #f3e8d0;
+  --earth: #ecdfc2;
+  --earth-2: #f8f1e1;
+  --earth-3: #e4d3ae;
+  --cream: #2b1d12;
+  --muted: rgba(43, 29, 18, .76);
+  --faint: rgba(43, 29, 18, .54);
+  --gold: #a5651f;
+  --gold-hi: #8c4d12;
+  --ember: #cf5c1c;
+  --stone: #187f72;
+  --kin: #3b7f52;
+  --blood: #b23c28;
+  --hair: rgba(140, 92, 36, .32);
+  --hair-2: rgba(140, 92, 36, .17);
+  color-scheme: light;
+}
+/* the morning sky: a peach wash at the top of every page that settles into parchment */
+html[data-theme=dawn] body { background: var(--pit); }
+html[data-theme=dawn] body::after { opacity: .05; mix-blend-mode: multiply; }
+html[data-theme=dawn] ::selection { background: #f2b27a; color: #2b1d12; }
+
+/* ---------- type ---------- */
+html[data-theme=dawn] h1, html[data-theme=dawn] h2, html[data-theme=dawn] h3, html[data-theme=dawn] h4 { color: #2a1a0e; }
+html[data-theme=dawn] .textlink { color: #8c4d12; }
+
+/* ---------- nav ---------- */
+html[data-theme=dawn] .nav.is-solid { background: rgba(246, 236, 214, .84); box-shadow: 0 1px 0 var(--hair-2), 0 10px 30px -18px rgba(90, 50, 20, .35); }
+html[data-theme=dawn] .mark__word { color: #2a1a0e; }
+html[data-theme=dawn] .mark__logo, html[data-theme=dawn] .lab-orn img { filter: brightness(.35) sepia(1) saturate(2.2) hue-rotate(-12deg); }
+html[data-theme=dawn]:not([data-nav]) .nav__links a[aria-current='page'] { background: rgba(140, 92, 36, .1); }
+@media (min-width: 761px) {
+  html[data-theme=dawn][data-nav=a] .nav__links a { color: rgba(43, 29, 18, .62); }
+  html[data-theme=dawn][data-nav=a] .nav__links a:hover, html[data-theme=dawn][data-nav=a] .nav__links a:focus-visible, html[data-theme=dawn][data-nav=a] .nav__links a[aria-current=page] { color: #2a1a0e; text-shadow: 0 0 14px rgba(255, 170, 90, .55); }
+  html[data-theme=dawn][data-nav=a] .nav__links a::after { background: radial-gradient(circle, #e0762a 0 1.6px, rgba(230, 120, 40, .45) 2.4px, transparent 4px) center / 8px 7px no-repeat,
+      linear-gradient(90deg, transparent, #a5651f 35%, #a5651f 65%, transparent) center / 100% 1px no-repeat; }
+  html[data-theme=dawn][data-nav=a] .nav::before { background: #f6ecd6; box-shadow: inset 0 0 0 1px rgba(165, 101, 31, .6), 0 0 8px rgba(255, 150, 60, .35); }
+}
+@media (max-width: 760px) {
+  html[data-theme=dawn] .nav.is-open, html[data-theme=dawn] .nav.is-open .nav__links { background: #f6ecd6; }
+}
+/* the full-screen phone menu: morning parchment over the dawn square */
+html[data-theme=dawn] .labmenu__bg { background:
+    radial-gradient(120% 60% at 50% 110%, rgba(255, 170, 110, .35), transparent 60%),
+    linear-gradient(180deg, rgba(246, 236, 214, .95), rgba(243, 232, 208, .98)),
+    url(../video/lab-dawn-m.jpg) center / cover; }
+html[data-theme=dawn] .labmenu--a .labmenu__a.is-here .labmenu__name { color: #b4511a; text-shadow: 0 0 22px rgba(255, 170, 90, .5); }
+
+/* ---------- hero: the square at sunrise ---------- */
+html[data-theme=dawn] .hero__media video { background: #e9d6b8; }
+html[data-theme=dawn] .hero__media::after { background:
+    radial-gradient(120% 80% at 70% 30%, transparent 35%, rgba(243, 232, 208, .4) 80%),
+    linear-gradient(180deg, rgba(246, 236, 214, .7) 0%, rgba(246, 236, 214, .0) 18%, transparent 40%, rgba(243, 232, 208, .78) 70%, rgba(243, 232, 208, .95) 86%, var(--pit) 100%); }
+html[data-theme=dawn] .hero__title .display { background: linear-gradient(180deg, #3a2210 0%, #6b3414 55%, #b4511a 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 2px 0 rgba(255, 248, 232, .7)) drop-shadow(0 10px 30px rgba(255, 170, 100, .45)); }
+html[data-theme=dawn] .hero__tag { color: #2a1a0e; text-shadow: 0 1px 0 rgba(255, 248, 232, .6); }
+html[data-theme=dawn] .hero__clock b { color: #2a1a0e; }
+html[data-theme=dawn] .plat, html[data-theme=dawn] .hero__plat-row { background: rgba(250, 243, 228, .7); }
+html[data-theme=dawn] .hero__plat-row .plat { color: #6b3a12; background: transparent; }
+html[data-theme=dawn] .hero__plat-row .plat:hover, html[data-theme=dawn] .hero__plat-row .plat.is-soon { background: rgba(58, 34, 16, .1); color: #2b1a0c; }
+@media (max-width: 760px) {
+  html[data-theme=dawn] .hero__media::after { background:
+    linear-gradient(180deg, rgba(246, 236, 214, .75) 0%, transparent 16%, transparent 32%, rgba(243, 232, 208, .82) 56%, rgba(243, 232, 208, .97) 78%, var(--pit) 100%); }
+  html[data-theme=dawn] .hero__clock { background: rgba(250, 243, 228, .7); }
+}
+
+/* ---------- pictures with words over them ---------- */
+html[data-theme=dawn] .vista::after { background: linear-gradient(180deg, var(--pit) 0%, transparent 25%, transparent 45%, rgba(243, 232, 208, .88) 80%, var(--pit) 100%); }
+html[data-theme=dawn] .facts div { background: rgba(250, 243, 228, .82); }
+html[data-theme=dawn] .pagehead > img { opacity: .5; }
+html[data-theme=dawn] .pagehead::after { background: linear-gradient(180deg, rgba(246, 236, 214, .55), rgba(243, 232, 208, .45) 40%, var(--pit)); }
+html[data-theme=dawn] .descent__view figcaption, html[data-theme=dawn] .compare__tag { background: rgba(250, 243, 228, .85); color: #2a1a0e; }
+html[data-theme=dawn] .compare__tag--new { color: var(--stone); }
+html[data-theme=dawn] .compare__knob { background: #2b1d12; color: #f6ecd6; }
+
+/* ---------- cards and panels: paper on paper, with a soft cast shadow ---------- */
+html[data-theme=dawn] :is(.card, .chap, .dig, .item, .loop__step, .rebuild div, .list, .shipped, .facts) { box-shadow: 0 0 0 1px var(--hair-2), 0 18px 40px -26px rgba(90, 50, 20, .45); }
+html[data-theme=dawn] :is(.wide, .shot, .compare, .descent__view, .desk__stage) { box-shadow: 0 0 0 1px var(--hair-2), 0 40px 80px -36px rgba(70, 40, 15, .6); }
+html[data-theme=dawn] .panelshot { background: radial-gradient(80% 70% at 50% 30%, #fbf5e8, #e7d6b2); }
+html[data-theme=dawn] .chap__pic { background: #e7d6b2; }
+html[data-theme=dawn] .chap--b .chap__pic { background: radial-gradient(70% 70% at 50% 40%, #f6e1cf, #e3c9a4); }
+html[data-theme=dawn] .descent__view figure.is-ui { background: radial-gradient(ellipse at 50% 40%, #fbf5e8, var(--earth) 70%); }
+html[data-theme=dawn] .injury { background: rgba(178, 60, 40, .06); }
+html[data-theme=dawn] .injury b { color: #a3341f; }
+html[data-theme=dawn] .lives i.out { background: rgba(43, 29, 18, .16); }
+html[data-theme=dawn] .races__picks button[aria-pressed='true'] { background: linear-gradient(180deg, #fff4e2, #f1d9b4); }
+html[data-theme=dawn] .races__stage::after { background: radial-gradient(closest-side, rgba(70, 40, 15, .35), transparent); }
+html[data-theme=dawn] .races__life, html[data-theme=dawn] .chips span { background: rgba(140, 92, 36, .07); }
+html[data-theme=dawn] .family-ledge img { filter: drop-shadow(0 18px 16px rgba(70, 40, 15, .35)); }
+html[data-theme=dawn] .family-ledge::after { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 170, 100, .4), transparent 70%); }
+html[data-theme=dawn] .loop__step img { filter: drop-shadow(0 10px 8px rgba(70, 40, 15, .35)); }
+html[data-theme=dawn] .loop__step--kin { background: linear-gradient(180deg, #eef3df, #e0e8cc); box-shadow: 0 0 0 1px rgba(59, 127, 82, .3); }
+html[data-theme=dawn] .code span { background: linear-gradient(180deg, #fbf5e8, #ead9b6); box-shadow: 0 0 0 1px var(--hair) inset, 0 3px 0 #cdb68c, 0 12px 24px -12px rgba(70, 40, 15, .5); color: #8c4d12; }
+html[data-theme=dawn] .pieces span { background: rgba(24, 127, 114, .08); box-shadow: 0 0 0 1px rgba(24, 127, 114, .3) inset; color: #13675d; }
+html[data-theme=dawn] .pieces span.soon { box-shadow: 0 0 0 1px rgba(43, 29, 18, .16) inset; color: var(--faint); background: transparent; }
+html[data-theme=dawn] .tag--designed { background: rgba(207, 92, 28, .1); color: #a5450f; }
+html[data-theme=dawn] .tag--idea { background: rgba(43, 29, 18, .05); box-shadow: 0 0 0 1px rgba(43, 29, 18, .16) inset; }
+html[data-theme=dawn] .tag--deciding { color: #3a5bb0; background: rgba(58, 91, 176, .08); }
+html[data-theme=dawn] .size i { background: rgba(43, 29, 18, .14); }
+html[data-theme=dawn] .filters { background: linear-gradient(180deg, var(--pit) 70%, transparent); }
+html[data-theme=dawn] .filters button[aria-pressed='true'] { color: #fbf3e2; background: #8c4d12; }
+html[data-theme=dawn] .stage__mark { background: var(--pit); }
+html[data-theme=dawn] .descent__dots button::after { background: rgba(43, 29, 18, .2); }
+html[data-theme=dawn] .toc a.is-on { background: rgba(140, 92, 36, .09); }
+html[data-theme=dawn] .gauge__label { background: rgba(250, 243, 228, .9); text-shadow: none; }
+html[data-theme=dawn] .desk__head { background: none; }
+@media (min-width: 1100px) {
+  html[data-theme=dawn] .desk__head { background: linear-gradient(90deg, rgba(11, 8, 6, .94) 0%, rgba(11, 8, 6, .8) 21%, rgba(11, 8, 6, .4) 31%, transparent 40%); }
+  html[data-theme=dawn] .desk__head { --cream: #f4ead6; --muted: rgba(244, 234, 214, .7); --gold-hi: #f6dca6; --gold: #d9ad68; color: #f4ead6; }
+  html[data-theme=dawn] .desk__head .h-l { color: #f4ead6; }
+}
+
+/* the family book lies on a sunlit table instead of in the dark */
+html[data-theme=dawn] .ftree__board::before { box-shadow: 0 40px 80px -30px rgba(70, 40, 15, .55) !important; }
+
+/* ---------- the end: the family against the sunrise ---------- */
+html[data-theme=dawn] .oc__glow { background: radial-gradient(ellipse 50% 60% at 50% 70%, rgba(255, 170, 110, .7), rgba(255, 200, 150, .25) 45%, transparent 72%); }
+html[data-theme=dawn] .oc__line::after { background: linear-gradient(#5a3a1e, #c9a878); box-shadow: 0 -1px 0 rgba(255, 220, 170, .6); }
+html[data-theme=dawn] .oc__hero img { filter: brightness(0) sepia(1) hue-rotate(-20deg) saturate(3) brightness(.32) drop-shadow(0 -6px 18px rgba(255, 170, 100, .45)); }
+html[data-theme=dawn] .oc__hero:hover img, html[data-theme=dawn] .oc__hero.is-lit img { filter: brightness(1) drop-shadow(0 10px 18px rgba(70, 40, 15, .35)); }
+html[data-theme=dawn] .well__ring { background: radial-gradient(closest-side, #3a2a1c 0%, #1d140c 58%, transparent 59%), radial-gradient(closest-side, transparent 58%, #b8a07c 59%, #d8c39e 66%, #a88d66 72%, transparent 73%); box-shadow: 0 0 140px 30px rgba(255, 170, 100, .15); }
+html[data-theme=dawn] .well h2, html[data-theme=dawn] .well p { color: #f4ead6; }
+
+/* ---------- footer ---------- */
+html[data-theme=dawn] .foot.lab-foot { background: radial-gradient(70% 60% at 50% 0%, rgba(255, 170, 100, .18), transparent 70%), linear-gradient(180deg, var(--pit), #e9dbbd); }
+html[data-theme=dawn] .lab-foot__brand img { filter: brightness(.35) sepia(1) saturate(2.2) hue-rotate(-12deg) drop-shadow(0 0 18px rgba(255, 170, 100, .35)); }
+html[data-theme=dawn] .lab-foot nav a:hover { color: #5a3214; }
+
+/* ---------- lab effects in daylight ---------- */
+html[data-theme=dawn] .lab-grain { mix-blend-mode: multiply; opacity: .05; }
+html[data-theme=dawn] .lab-orn i { background: linear-gradient(90deg, transparent, rgba(140, 92, 36, .45)); }
+html[data-theme=dawn] .lab-open { filter: brightness(1.25) saturate(.6); }
+html[data-theme=dawn] .lab-open.is-lit { filter: none; }
+html[data-theme=dawn] .lab-embers:not(.lab-flecks) i { background: #fff2c8; box-shadow: 0 0 6px 1px rgba(255, 200, 120, .9); }
+html[data-theme=dawn] .lab-card::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 190, 120, .22), transparent 70%); box-shadow: inset 0 0 0 1px rgba(207, 92, 28, .25); }
+@media (hover: hover) { html[data-theme=dawn] .lab-card:hover { box-shadow: 0 24px 40px -24px rgba(70, 40, 15, .5), 0 0 0 1px var(--hair); } }
+html[data-theme=dawn] .lab-chead::before { -webkit-text-stroke: 1px rgba(140, 92, 36, .25); background: linear-gradient(180deg, rgba(207, 92, 28, .1), transparent 75%); -webkit-background-clip: text; background-clip: text; }
+html[data-theme=dawn] .lab-chbar { background: rgba(246, 236, 214, .94); }
+html[data-theme=dawn] .lab-chbar a.is-on { color: #2a1a0e; background: rgba(207, 92, 28, .1); box-shadow: inset 0 0 0 1px rgba(207, 92, 28, .35); }
+html[data-theme=dawn] .lab-snd { background: rgba(250, 243, 228, .7); }
+html[data-theme=dawn] .lab-tr__t b { color: #2a1a0e; }
+html[data-theme=dawn] .lab-tr:hover .lab-tr__t b { color: #5a3214; text-shadow: none; }
+html[data-theme=dawn] .lab-cue span { color: #8c4d12; }
+@media (max-width: 760px) { html[data-theme=dawn] .lab-tr { background: rgba(250, 243, 228, .7); } }
+
+/* ---------- round 3 notes: no salmon, and the top bar stays exactly as it is at dusk ---------- */
+/* the top bar (and the phone menu) keep the dusk look in the morning too: dark glass, cream links */
+html[data-theme=dawn] .nav, html[data-theme=dawn] .labmenu, html[data-theme=dawn] .lab-chbar {
+  --cream: #f4ead6; --muted: rgba(244, 234, 214, .68); --faint: rgba(244, 234, 214, .42); --gold: #d9ad68; --gold-hi: #f6dca6; --ember: #ffa456;
+  --hair: rgba(217, 173, 104, .26); --hair-2: rgba(217, 173, 104, .12); color: #f4ead6; }
+html[data-theme=dawn] .nav.is-solid { background: rgba(16, 10, 6, .78); box-shadow: 0 1px 0 rgba(217, 173, 104, .12); }
+html[data-theme=dawn] .nav .mark__word { color: #f4ead6; }
+html[data-theme=dawn] .nav .mark__logo { filter: none; }
+html[data-theme=dawn]:not([data-nav]) .nav__links a[aria-current='page'] { background: rgba(244, 234, 214, .08); }
+@media (min-width: 761px) {
+  html[data-theme=dawn][data-nav=a] .nav__links a { color: rgba(244, 234, 214, .6); }
+  html[data-theme=dawn][data-nav=a] .nav__links a:hover, html[data-theme=dawn][data-nav=a] .nav__links a:focus-visible, html[data-theme=dawn][data-nav=a] .nav__links a[aria-current=page] { color: #fff3dc; text-shadow: 0 0 16px rgba(255, 160, 70, .5); }
+  html[data-theme=dawn][data-nav=a] .nav__links a::after { background: radial-gradient(circle, #ffc07a 0 1.6px, rgba(255, 150, 60, .5) 2.4px, transparent 4px) center / 8px 7px no-repeat,
+      linear-gradient(90deg, transparent, #f6dca6 35%, #f6dca6 65%, transparent) center / 100% 1px no-repeat; }
+  html[data-theme=dawn][data-nav=a] .nav::before { background: #1a110a; box-shadow: inset 0 0 0 1px rgba(217, 173, 104, .6), 0 0 8px rgba(255, 150, 60, .35); }
+}
+@media (max-width: 760px) { html[data-theme=dawn] .nav.is-open, html[data-theme=dawn] .nav.is-open .nav__links { background: #120b07; } }
+html[data-theme=dawn] .labmenu__bg { background:
+    radial-gradient(120% 60% at 50% 110%, rgba(255, 128, 40, .22), transparent 60%),
+    linear-gradient(180deg, rgba(13, 8, 5, .97), rgba(13, 8, 5, .99)),
+    url(../video/lab-dawn-m.jpg) center / cover; }
+html[data-theme=dawn] .labmenu--a .labmenu__a.is-here .labmenu__name { color: #f6dca6; text-shadow: 0 0 22px rgba(255, 150, 60, .55); }
+html[data-theme=dawn] .lab-chbar { background: rgba(14, 9, 5, .92); }
+html[data-theme=dawn] .lab-chbar a.is-on { color: #fff3dc; background: rgba(255, 150, 60, .1); box-shadow: inset 0 0 0 1px rgba(255, 170, 90, .35); }
+
+/* the hero: no white wash at the top (the bar sits on the picture as at dusk); the glow behind the words is the
+   plain page colour, not peach */
+html[data-theme=dawn] .hero__media::after { background:
+    radial-gradient(55% 48% at 18% 84%, rgba(243, 232, 208, .86), rgba(243, 232, 208, .5) 50%, transparent 75%),
+    linear-gradient(180deg, rgba(16, 10, 6, .35) 0%, transparent 14%, transparent 72%, rgba(243, 232, 208, .75) 90%, var(--pit) 100%); }
+@media (max-width: 760px) {
+  html[data-theme=dawn] .hero__media::after { background:
+    linear-gradient(180deg, rgba(16, 10, 6, .4) 0%, transparent 12%, transparent 36%, rgba(243, 232, 208, .8) 60%, rgba(243, 232, 208, .95) 80%, var(--pit) 100%); }
+}
+html[data-theme=dawn] .hero__title .display { filter: drop-shadow(0 2px 0 rgba(255, 250, 238, .6)) drop-shadow(0 8px 24px rgba(243, 232, 208, .9)); }
+/* the Sound button and the phone clock sit at the top on the picture: same dark glass as the bar */
+html[data-theme=dawn] .lab-snd, html[data-theme=dawn] .hero__clock { --cream: #f4ead6; --muted: rgba(244, 234, 214, .68); --faint: rgba(244, 234, 214, .42); }
+html[data-theme=dawn] .lab-snd { background: rgba(16, 10, 6, .5); }
+@media (max-width: 760px) { html[data-theme=dawn] .hero__clock { background: rgba(16, 10, 6, .5); } html[data-theme=dawn] .hero__clock b { color: #f4ead6; } }
+@media (min-width: 761px) { html[data-theme=dawn] .hero__clock { --faint: rgba(43, 29, 18, .54); } }
+
+/* no salmon anywhere: the warm glows in the morning are plain light, not peach */
+html[data-theme=dawn] .family-ledge::after { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 250, 236, .9), transparent 70%); }
+html[data-theme=dawn] .oc__glow { background: radial-gradient(ellipse 50% 60% at 50% 70%, rgba(255, 252, 242, .95), rgba(255, 250, 236, .4) 45%, transparent 72%); }
+html[data-theme=dawn] .foot.lab-foot { background: linear-gradient(180deg, var(--pit), #ece0c4); }
+html[data-theme=dawn] .lab-light { display: none; }
+
+/* ---------- round 4 note: the first screen was too white. The hero keeps the dusk treatment (dark shade at the
+   bottom of the picture, cream words) over the morning picture; the light page starts under it on a gold line. ---------- */
+html[data-theme=dawn] .hero {
+  --cream: #f4ead6; --muted: rgba(244, 234, 214, .72); --faint: rgba(244, 234, 214, .48); --gold: #d9ad68; --gold-hi: #f6dca6; --ember: #ffa456;
+  --hair: rgba(217, 173, 104, .26); --hair-2: rgba(217, 173, 104, .12); color: #f4ead6; box-shadow: inset 0 -1px 0 rgba(217, 173, 104, .45); }
+html[data-theme=dawn] .hero__media::after { background:
+    radial-gradient(120% 80% at 70% 30%, transparent 40%, rgba(16, 10, 6, .35) 80%),
+    linear-gradient(180deg, rgba(16, 10, 6, .45) 0%, transparent 18%, transparent 46%, rgba(16, 10, 6, .55) 72%, rgba(16, 10, 6, .82) 100%); }
+@media (max-width: 760px) {
+  html[data-theme=dawn] .hero__media::after { background:
+    linear-gradient(180deg, rgba(16, 10, 6, .5) 0%, transparent 14%, transparent 32%, rgba(16, 10, 6, .62) 56%, rgba(16, 10, 6, .88) 80%, rgba(16, 10, 6, .92) 100%); }
+}
+html[data-theme=dawn] .hero__title .display { background: linear-gradient(180deg, #fff4df 0%, #f6dca6 38%, #ffa456 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 6px 30px rgba(255, 140, 50, .35)); }
+html[data-theme=dawn] .hero__tag { color: #f4ead6; text-shadow: none; }
+html[data-theme=dawn] .hero__clock b { color: #f4ead6; }
+html[data-theme=dawn] .hero .plat, html[data-theme=dawn] .hero .hero__plat-row { background: rgba(16, 10, 6, .55); }
+html[data-theme=dawn] .hero .hero__plat-row .plat { background: transparent; color: #f6dca6; }
+html[data-theme=dawn] .hero .hero__plat-row .plat:hover, html[data-theme=dawn] .hero .hero__plat-row .plat.is-soon { background: rgba(255, 180, 106, .12); color: #ffd9a3; }
+html[data-theme=dawn] .hero .lab-tr__t b, html[data-theme=dawn] .lab-frame__cap b { color: #f4ead6; }
+html[data-theme=dawn] .hero .lab-tr:hover .lab-tr__t b, html[data-theme=dawn] .lab-frame:hover .lab-frame__cap b { color: #fff3dc; text-shadow: 0 0 14px rgba(255, 150, 60, .55); }
+html[data-theme=dawn] .lab-frame__c { border-color: #f6dca6; }
+html[data-theme=dawn] .lab-frame__pic { box-shadow: 0 0 0 1px rgba(217, 173, 104, .5), 0 0 0 5px rgba(16, 10, 6, .55), 0 0 0 6px rgba(217, 173, 104, .25), 0 30px 60px -20px #000; }
+html[data-theme=dawn] .hero .lab-cue span { color: #d9ad68; }
+html[data-theme=dawn] .lab-knot { filter: drop-shadow(0 0 18px rgba(255, 150, 60, .45)); }
+html[data-theme=dawn] .lab-ringlink .lab-tr__ring::before { border-color: rgba(255, 220, 170, .9); box-shadow: 0 0 14px rgba(255, 150, 60, .6); }
+html[data-theme=dawn] .lab-ringlink .lab-tr__ring::after { border-color: rgba(217, 173, 104, .7); }
+html[data-theme=dawn] .lab-ringlink .lab-tr__ring svg { color: #fff3dc; filter: drop-shadow(0 0 6px rgba(255, 150, 60, .9)); }
+@media (max-width: 760px) { html[data-theme=dawn] .hero .lab-tr { background: rgba(16, 10, 6, .55); } }
+
+/* ---------- a faint paper texture on the morning page: soft blotches and fine fibres, fixed behind everything ---------- */
+html[data-theme=dawn] body { background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .16 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") 0 0 / 600px 600px fixed,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .35 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px fixed,
+  var(--pit); }
+html[data-theme=dawn] body::after { opacity: .04; }

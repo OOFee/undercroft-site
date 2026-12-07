@@ -73,9 +73,11 @@
   if (hv && clock) {
     const step = () => {
       if (hv.duration) {
-        const k = Math.min(1, hv.currentTime / hv.duration);
+        const dawn = window.LAB && window.LAB.theme === 'dawn';
+        // the morning clip is cut from frame 150 of 479 of the recorded 5:00 to 7:12 run
+        const k0 = Math.min(1, hv.currentTime / hv.duration), k = dawn ? 150 / 479 + k0 * (329 / 479) : k0;
         const e = k * k * (3 - 2 * k);
-        const h = 17.4 + e * 4.2;
+        const h = dawn ? 5.0 + e * 2.2 : 17.4 + e * 4.2;
         const hh = Math.floor(h);
         const mm = Math.floor((h - hh) * 60);
         clock.textContent = `${hh}:${String(mm).padStart(2, '0')}`;
@@ -368,7 +370,8 @@
    outline for chipped edges, and molten veins in the ends of the main buttons. No canvas.
    If this script fails, the plain CSS buttons stay as they are. */
 (() => {
-  const els = [...document.querySelectorAll('.btn'), ...document.querySelectorAll('.nav__links a[aria-current="page"]')];
+  const labNav = document.documentElement.dataset.nav;
+  const els = [...document.querySelectorAll('.btn'), ...(labNav ? [] : document.querySelectorAll('.nav__links a[aria-current="page"]')), ...document.querySelectorAll('.lab-stone')];
   if (!els.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
