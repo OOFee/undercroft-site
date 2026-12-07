@@ -306,11 +306,17 @@
   /* ---------- SOUND: the trailer's music, only if you ask for it ---------- */
   if (hero && L.hero) {
     const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'lab-snd'; snd.setAttribute('aria-pressed', 'false');
-    snd.innerHTML = '<svg class="lab-snd__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/></svg><span class="lab-snd__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-snd__t">Sound off</span>'; snd.title = 'Sound';
+    snd.innerHTML = '<svg class="lab-snd__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="lab-snd__x" d="M15.5 9.5l5 5m0-5l-5 5" stroke-linecap="round"/></svg><span class="lab-snd__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-snd__t">Sound off</span>'; snd.title = 'Sound';
     hero.append(snd);
     const a = new Audio('video/lab-music.m4a'); a.loop = true; a.volume = 0; a.preload = 'none';
     let fade = 0;
-    const ramp = (to) => { clearInterval(fade); fade = setInterval(() => { a.volume = Math.max(0, Math.min(.5, a.volume + (to > a.volume ? .03 : -.05))); if (Math.abs(a.volume - to) < .04) { a.volume = to; clearInterval(fade); if (!to) a.pause(); } }, 50); };
+    // fades where the browser allows volume changes (iPhones ignore them); turning off always stops within half a second
+    let stop = 0;
+    const ramp = (to) => {
+      clearInterval(fade); clearTimeout(stop);
+      fade = setInterval(() => { a.volume = Math.max(0, Math.min(.5, a.volume + (to > a.volume ? .03 : -.05))); if (Math.abs(a.volume - to) < .04) { a.volume = to; clearInterval(fade); if (!to) a.pause(); } }, 50);
+      if (!to) stop = setTimeout(() => { clearInterval(fade); a.pause(); }, 500);
+    };
     snd.addEventListener('click', () => {
       const on = snd.getAttribute('aria-pressed') !== 'true';
       snd.setAttribute('aria-pressed', String(on)); $('.lab-snd__t', snd).textContent = on ? 'Sound on' : 'Sound off';

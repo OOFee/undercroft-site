@@ -857,3 +857,19 @@ html[data-fx][data-theme=dawn] body::after { opacity: .08; }
 .shaft__track .shaft__rope { top: auto; bottom: 0; height: 400vh; clip-path: none; }
 .shaft__track .shaft__bucket { top: 0; }
 @media (max-width: 760px) { .shaft__track { width: 60px; } }
+
+/* Page heads: the picture fades out to nothing (not to a flat colour), so the page and its paper run on without a seam */
+.pagehead > img { -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%); mask-image: linear-gradient(180deg, #000 35%, transparent 100%); }
+.pagehead::after { background: linear-gradient(180deg, rgba(16, 10, 6, .6), rgba(16, 10, 6, .4) 40%, rgba(16, 10, 6, 0)); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+html[data-theme=dawn] .pagehead::after { background: linear-gradient(180deg, rgba(246, 236, 214, .55), rgba(243, 232, 208, .45) 40%, rgba(243, 232, 208, 0)); }
+/* the bucket's handle is not clipped at the top of the shaft */
+.shaft__track { top: -8px; }
+.shaft__ride { margin-top: 8px; }
+
+/* sound off: the speaker is crossed out; sound on: the cross goes and the bars move */
+.lab-snd__x { transition: opacity .25s; }
+.lab-snd[aria-pressed=true] .lab-snd__x { opacity: 0; }
+.lab-snd__bars { width: 0; overflow: hidden; transition: width .25s; }
+.lab-snd[aria-pressed=true] .lab-snd__bars { width: 10px; margin-left: 1px; }
+.lab-snd__ico { width: 17px; height: 17px; margin-left: 0; }
+.lab-snd[aria-pressed=true] .lab-snd__ico { margin-left: -3px; }
