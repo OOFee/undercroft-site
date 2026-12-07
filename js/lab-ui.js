@@ -359,18 +359,7 @@
   /* ---------- THEME: the village in the early morning ---------- */
   // swaps the pictures both ways, so the switch in the top bar can change it without a reload
   const applyTheme = (dawn) => {
-    const hv = $('#heroVideo');
-    if (hv) {
-      const from = dawn ? 'dusk4' : 'lab-dawn', to = dawn ? 'lab-dawn' : 'dusk4';
-      if (!hv.dataset.dusk) { hv.dataset.dusk = hv.getAttribute('poster') || ''; hv.dataset.duskM = hv.dataset.posterM || ''; }
-      const srcs = $$('source', hv);
-      if (srcs.some((s) => s.getAttribute('src').includes(from))) {
-        srcs.forEach((s) => { s.src = s.getAttribute('src').replace(from, to); });
-        hv.poster = dawn ? 'video/lab-dawn.jpg' : hv.dataset.dusk;
-        hv.dataset.posterM = dawn ? 'video/lab-dawn-m.jpg' : hv.dataset.duskM;
-        hv.load(); hv.play?.().catch(() => {});
-      }
-    }
+    // the hero film (village events at dusk) plays in both themes; only the page around it changes
     // night pictures become the same places in daylight (and back)
     $$('img[data-night], img[src*="village-night"]').forEach((im) => {
       im.dataset.night = '1';
@@ -378,11 +367,6 @@
       im.src = im.getAttribute('src').replace(f, t);
       if (im.srcset) im.srcset = im.getAttribute('srcset').replaceAll(f, t);
     });
-    const cap = $('.hero__clock');
-    if (cap && cap.firstChild && cap.firstChild.nodeType === 3) {
-      if (!cap.dataset.dusk) cap.dataset.dusk = cap.firstChild.textContent;
-      cap.firstChild.textContent = dawn ? 'Morning in the village' : cap.dataset.dusk;
-    }
   };
   if (L.theme === 'dawn') applyTheme(true);
   addEventListener('wo-theme', (e) => applyTheme(e.detail === 'dawn'));

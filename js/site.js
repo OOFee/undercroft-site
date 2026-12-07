@@ -78,7 +78,7 @@
     const step = () => {
       if (!heroOn) { ticking = false; return; }
       if (hv.duration) {
-        const dawn = window.LAB && window.LAB.theme === 'dawn';
+        const dawn = /lab-dawn/.test(hv.currentSrc);
         // the morning clip is cut from frame 150 of 479 of the recorded 5:00 to 7:12 run
         const k0 = Math.min(1, hv.currentTime / hv.duration), k = dawn ? 150 / 479 + k0 * (329 / 479) : k0;
         const e = k * k * (3 - 2 * k);
