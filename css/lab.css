@@ -26,7 +26,7 @@ html[data-nav] .nav { z-index: 60; }
 .labmenu__bg { position: absolute; inset: 0; background:
     radial-gradient(120% 60% at 50% 110%, rgba(255, 128, 40, .22), transparent 60%),
     linear-gradient(180deg, rgba(13, 8, 5, .97), rgba(13, 8, 5, .99)),
-    url(../video/dusk4-m.jpg) center / cover;
+    url(../video/dusk5-m.jpg) center / cover;
   clip-path: circle(0 at var(--ox, 90%) var(--oy, 32px)); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
 .labmenu.is-open .labmenu__bg { clip-path: circle(150vmax at var(--ox, 90%) var(--oy, 32px)); }
 .labmenu__in { position: relative; height: 100%; display: flex; flex-direction: column; padding: 104px var(--gut) calc(28px + env(safe-area-inset-bottom)); }
