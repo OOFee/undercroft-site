@@ -204,6 +204,7 @@
   const D = G.map((g, i) => { const b = el('button', '', String(i + 1)); b.type = 'button'; b.setAttribute('aria-label', `Generation ${i + 1}, ${g.name}`); dots.append(b); return b; });
 
   let shown = -1;
+  const phase = P('.ft-phase');
   function panel(i, t) {
     const g = G[i], last = i === N - 1;
     if (i !== shown) {
@@ -219,8 +220,10 @@
     [...P('.ft-from').children].forEach((c, k) => c.classList.toggle('in', t > 0.02 + k * 0.05));
     const k = seg(t, 0.2, 0.62), e = k * k * (3 - 2 * k);
     root.classList.toggle('ft-born', e < 0.5);
-    P('.ft-phase').textContent = e < 0.5 ? (i === 0 ? 'Born with' : `Born with, from ${G[i - 1].name}`) : last ? 'Now' : 'By the end of their life';
-    B.forEach(({ f, v }, j) => { const x = g.born[j] + (g.end[j] - g.born[j]) * e; f.style.width = x + '%'; v.textContent = Math.round(x); });
+    const ph = e < 0.5 ? (i === 0 ? 'Born with' : `Born with, from ${G[i - 1].name}`) : last ? 'Now' : 'By the end of their life';
+    if (phase.textContent !== ph) phase.textContent = ph;
+    // bars fill with a clip (no layout while scrolling); numbers change only when they change
+    B.forEach((bar, j) => { const x = g.born[j] + (g.end[j] - g.born[j]) * e, n = String(Math.round(x)); bar.f.style.clipPath = `inset(0 ${(100 - x).toFixed(2)}% 0 0)`; if (bar.n !== n) { bar.n = n; bar.v.textContent = n; } });
     [...P('.ft-life').children].forEach((c, j) => c.classList.toggle('in', t > 0.55 + j * 0.1));
     const marks = g.life.filter((c) => c[0] === 'mark').length, end = !last && t > 0.86;
     lives.forEach((l, j) => l.classList.toggle('out', end || (j < marks && t > 0.6 + j * 0.1)));
@@ -291,7 +294,10 @@
     for (let i = 0; i < N; i++) if (p - i >= 0.3) a = i;
     panel(a, seg(p - a, 0.3, 1));
   };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  // only while the book is near the screen: far away there is nothing to draw
+  let near = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !raf) raf = requestAnimationFrame(tick); }, { rootMargin: '60% 0px' }).observe(root);
+  addEventListener('scroll', () => { if (near && !raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener('resize', tick);
   D.forEach((d, i) => { d.onclick = () => scrollTo({ top: root.getBoundingClientRect().top + scrollY + ((i + 0.9 + OPEN[1]) * step() - 0.55) * innerHeight, behavior: 'smooth' }); });
   tick();

@@ -117,7 +117,6 @@
     const d = document.documentElement;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     // film grain over everything, very faint
-    const grain = document.createElement('div'); grain.className = 'lab-grain'; grain.setAttribute('aria-hidden', 'true'); document.body.append(grain);
     // a woven knot between sections instead of empty space or a flat rule
     const orn = () => { const o = document.createElement('div'); o.className = 'lab-orn'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<i></i><img src="img/logo.svg" alt=""><i></i>'; return o; };
     $$('main > section.sec').slice(1).forEach((s) => { if (s.id !== 'descent') s.before(orn()); });

@@ -32,17 +32,18 @@
     const marks = $$('[data-depth]');
     let last = '';
     let quiet = 0;
+    // sizes are measured only when the page changes size, never while scrolling
+    let max = 0, h = 0, tops = [];
+    const measure = () => { max = document.documentElement.scrollHeight - innerHeight; h = gauge.clientHeight; tops = marks.map((m) => m.getBoundingClientRect().top + scrollY); };
+    let on = null;
     const tick = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
       const k = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      const h = gauge.clientHeight;
-      fill.style.height = `${k * h}px`;
-      dot.style.top = `${k * h}px`;
-      label.style.top = `${k * h}px`;
-      gauge.classList.toggle('is-on', scrollY > innerHeight * 0.5);
+      fill.style.clipPath = `inset(0 -12px ${((1 - k) * 100).toFixed(2)}% -12px)`;
+      dot.style.translate = label.style.translate = `0 ${(k * h).toFixed(1)}px`;
+      const o = scrollY > innerHeight * 0.5; if (o !== on) { on = o; gauge.classList.toggle('is-on', o); }
       // The place is the last marked element whose top has passed the middle of the screen.
       let cur = marks[0];
-      for (const m of marks) if (m.getBoundingClientRect().top < innerHeight * 0.5) cur = m;
+      marks.forEach((m, i) => { if (tops[i] - scrollY < innerHeight * 0.5) cur = m; });
       const key = cur ? cur.dataset.depth + '|' + (cur.dataset.sub || '') : '';
       if (key !== last && cur) {
         last = key;
@@ -56,8 +57,10 @@
     };
     let raf = 0;
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, { passive: true });
-    addEventListener('resize', tick);
-    tick();
+    const remeasure = () => { measure(); tick(); };
+    addEventListener('resize', remeasure); addEventListener('load', remeasure);
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+    remeasure();
   }
 
   /* Pictures ease in as they arrive. Words never wait. */
@@ -71,7 +74,9 @@
   const hv = $('#heroVideo');
   const clock = $('#heroClock');
   if (hv && clock) {
+    let shown = '', heroOn = true, ticking = false;
     const step = () => {
+      if (!heroOn) { ticking = false; return; }
       if (hv.duration) {
         const dawn = window.LAB && window.LAB.theme === 'dawn';
         // the morning clip is cut from frame 150 of 479 of the recorded 5:00 to 7:12 run
@@ -80,20 +85,26 @@
         const h = dawn ? 5.0 + e * 2.2 : 17.4 + e * 4.2;
         const hh = Math.floor(h);
         const mm = Math.floor((h - hh) * 60);
-        clock.textContent = `${hh}:${String(mm).padStart(2, '0')}`;
+        const t = `${hh}:${String(mm).padStart(2, '0')}`;
+        if (t !== shown) { shown = t; clock.textContent = t; }
       }
       requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
+    const go = () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } };
+    go();
+    const heroEl = hv.closest('.hero');
+    if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; if (heroOn) go(); }).observe(heroEl);
   }
   const vids = $$('video');
   if (vids.length && 'IntersectionObserver' in window) {
+    const owner = new Map();
     const vio = new IntersectionObserver((es) => es.forEach((e) => {
-      const v = e.target;
+      const v = owner.get(e.target);
+      if (v.id === 'heroVideo') e.target.classList.toggle('is-away', !e.isIntersecting);
       if (reduced) { v.pause(); return; }
       if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }), { threshold: 0.15 });
-    vids.forEach((v) => vio.observe(v));
+    }), { threshold: 0.01 });
+    vids.forEach((v) => { const t = v.id === 'heroVideo' && v.closest('.hero') || v; owner.set(t, v); vio.observe(t); });
   }
 
   /* The descent: the sticky picture follows the floor in the middle of the screen. */
@@ -188,8 +199,8 @@
     const move = () => {
       const r = shaft.getBoundingClientRect();
       const y = Math.max(0, Math.min(r.height, innerHeight * 0.5 - r.top));
-      sBucket.style.top = `${y}px`;
-      rope.style.height = `${y}px`;
+      sBucket.style.translate = `0 ${y.toFixed(1)}px`;
+      rope.style.clipPath = `inset(0 -12px ${Math.max(0, r.height - y).toFixed(1)}px -12px)`;
     };
     addEventListener('scroll', move, { passive: true });
     addEventListener('resize', move);

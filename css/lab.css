@@ -812,3 +812,14 @@ html[data-theme=dawn] .lab-frame:hover .lab-frame__cap b { color: #5a3214; }
   .lab-tr__thumb { width: 64px; height: 56px; }
   .lab-tr__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 76% 42%; }
 }
+
+/* ---------- Smooth scrolling pass ---------- */
+/* the gauge fill and the road map rope are revealed with a clip (set from site.js), never resized */
+.gauge__fill { height: 100%; clip-path: inset(0 -12px 100% -12px); }
+.shaft__rope { height: auto; bottom: 0; clip-path: inset(0 -12px 100% -12px); }
+/* the still hero video is hidden (and paused by site.js) once the page has slid over it */
+.hero.is-away .hero__media { visibility: hidden; }
+/* one film grain layer (it used to be two stacked) at the strength the two gave together */
+html[data-fx] body::after { opacity: .12; }
+html[data-fx][data-theme=dawn] body::after { opacity: .08; }
+.ft-bar__f { width: 100%; clip-path: inset(0 100% 0 0); }
