@@ -306,7 +306,7 @@
   /* ---------- SOUND: the trailer's music, only if you ask for it ---------- */
   if (hero && L.hero) {
     const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'lab-snd'; snd.setAttribute('aria-pressed', 'false');
-    snd.innerHTML = '<span class="lab-snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lab-snd__t">Sound off</span>';
+    snd.innerHTML = '<svg class="lab-snd__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/></svg><span class="lab-snd__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab-snd__t">Sound off</span>'; snd.title = 'Sound';
     hero.append(snd);
     const a = new Audio('video/lab-music.m4a'); a.loop = true; a.volume = 0; a.preload = 'none';
     let fade = 0;

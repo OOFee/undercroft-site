@@ -153,12 +153,15 @@
     const life = $('#raceLife');
     const text = $('#raceText');
     const stage = $('.races__stage', racesEl);
+    const FACE = { elf: [0.31, 0.2, 0.62], dwarf: [0.47, 0.28, 0.6], orc: [0.55, 0.25, 0.76], human: [0.52, 0.2, 0.7], gnome: [0.47, 0.47, 0.78], halfling: [0.45, 0.27, 0.74], tree: [0.52, 0.29, 0.82], revenant: [0.4, 0.27, 0.8] };
     const btns = UC.races.map((r, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', r.name);
       b.setAttribute('aria-pressed', 'false');
       b.innerHTML = `<img src="img/heroes/${r.id}.webp" alt="" loading="lazy">`;
+      // each pick is framed on the hero's head: centre (x, y) and head width, as fractions of that picture
+      const f = FACE[r.id]; if (f) { b.classList.add('is-face'); b.style.cssText = `--fx:${f[0]};--fy:${f[1]};--fw:${f[2]}`; }
       b.addEventListener('click', () => pick(i));
       picks.appendChild(b);
       return b;
@@ -191,21 +194,8 @@
     });
   }
 
-  /* Phones: the bucket goes down the road map's shaft line as you scroll. */
-  const shaft = $('.shaft');
-  const sBucket = $('.shaft__bucket');
-  if (shaft && sBucket) {
-    const rope = $('.shaft__rope');
-    const move = () => {
-      const r = shaft.getBoundingClientRect();
-      const y = Math.max(0, Math.min(r.height, innerHeight * 0.5 - r.top));
-      sBucket.style.translate = `0 ${y.toFixed(1)}px`;
-      rope.style.clipPath = `inset(0 -12px ${Math.max(0, r.height - y).toFixed(1)}px -12px)`;
-    };
-    addEventListener('scroll', move, { passive: true });
-    addEventListener('resize', move);
-    move();
-  }
+  /* The road map bucket rides down the shaft by itself: it is sticky in CSS (.shaft__ride), so it moves in step
+     with the scroll on every device, with no script. */
 
   /* Hero platforms: Steam and Mobile say "Coming soon" when pressed. */
   $$('.plat[data-soon]').forEach((b) => {
