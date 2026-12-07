@@ -47,7 +47,7 @@ html[data-theme=dawn]:not([data-nav]) .nav__links a[aria-current='page'] { backg
 html[data-theme=dawn] .labmenu__bg { background:
     radial-gradient(120% 60% at 50% 110%, rgba(255, 170, 110, .35), transparent 60%),
     linear-gradient(180deg, rgba(246, 236, 214, .95), rgba(243, 232, 208, .98)),
-    url(../video/lab-dawn-m.jpg) center / cover; }
+    url(../video/dusk4-m.jpg) center / cover; }
 html[data-theme=dawn] .labmenu--a .labmenu__a.is-here .labmenu__name { color: #b4511a; text-shadow: 0 0 22px rgba(255, 170, 90, .5); }
 
 /* ---------- hero: the square at sunrise ---------- */
@@ -167,7 +167,7 @@ html[data-theme=dawn]:not([data-nav]) .nav__links a[aria-current='page'] { backg
 html[data-theme=dawn] .labmenu__bg { background:
     radial-gradient(120% 60% at 50% 110%, rgba(255, 128, 40, .22), transparent 60%),
     linear-gradient(180deg, rgba(13, 8, 5, .97), rgba(13, 8, 5, .99)),
-    url(../video/lab-dawn-m.jpg) center / cover; }
+    url(../video/dusk4-m.jpg) center / cover; }
 html[data-theme=dawn] .labmenu--a .labmenu__a.is-here .labmenu__name { color: #f6dca6; text-shadow: 0 0 22px rgba(255, 150, 60, .55); }
 html[data-theme=dawn] .lab-chbar { background: rgba(14, 9, 5, .92); }
 html[data-theme=dawn] .lab-chbar a.is-on { color: #fff3dc; background: rgba(255, 150, 60, .1); box-shadow: inset 0 0 0 1px rgba(255, 170, 90, .35); }
