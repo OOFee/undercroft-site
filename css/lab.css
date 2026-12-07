@@ -821,3 +821,18 @@ html[data-theme=dawn] .lab-frame:hover .lab-frame__cap b { color: #5a3214; }
 html[data-fx] body::after { opacity: .12; }
 html[data-fx][data-theme=dawn] body::after { opacity: .08; }
 .ft-bar__f { width: 100%; clip-path: inset(0 100% 0 0); }
+
+/* Hero E frame: the corner brackets hold the whole card, picture and two-line caption together */
+.lab-frame__c--bl, .lab-frame__c--br { bottom: -12px; }
+.lab-frame__cap { padding: 0 2px; }
+
+/* Tablets (761 to 1100 wide): the top bar stays on one line */
+.nav__links a, .nav .mark { white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .nav__in { gap: 16px; }
+  .nav__links { gap: 0; }
+  .nav__links a { padding-inline: 12px; letter-spacing: .1em; font-size: 13px; }
+  .nav .nav__more { display: none; }
+  .wo-theme { margin-right: 4px; }
+}
+@media (max-width: 900px) and (min-width: 761px) { .nav .mark__word { display: none; } }
